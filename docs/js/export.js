@@ -63,7 +63,7 @@ function cardMarkup(drawing, {title, key = [], note = "", source = "drawn to sca
   ${keyMarkup}
   ${panelMarkup}
   ${note ? `<text x="${pad}" y="${noteY}" font-size="18" fill="#5A544A">${esc(note)}</text>` : ""}
-  <line x1="${pad}" x2="${W - pad}" y1="${footY - 30}" y2="${footY - 30}" stroke="#e2c9a6"/>
+  <line x1="${pad}" x2="${W - pad}" y1="${footY - 30}" y2="${footY - 30}" stroke="#B7C48F"/>
   <text x="${pad}" y="${footY}" font-size="18" fill="#5A544A">Gravel geometry explorer · emmabranch.github.io/gravel-geometry · ${esc(source)} · ${today}</text>
 </svg>`};
 }

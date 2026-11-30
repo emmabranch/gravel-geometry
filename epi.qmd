@@ -67,7 +67,7 @@ measureOrder = ["Wheelbase", "Fork offset", "Trail", "Top tube"]
         Plot.ruleY([0], {stroke: "#DCD4C4"}),
         Plot.ruleY([s.bias], {stroke: "#111111", strokeWidth: 1.5}),
         Plot.ruleY([s.loa_low, s.loa_high], {stroke: "#111111", strokeDasharray: "4,3"}),
-        Plot.dot(d, {x: "mean", y: "diff", r: 3.5, fill: "#7a5c43", fillOpacity: 0.7, stroke: "#fff", strokeWidth: 0.8,
+        Plot.dot(d, {x: "mean", y: "diff", r: 3.5, fill: "#526340", fillOpacity: 0.7, stroke: "#fff", strokeWidth: 0.8,
           channels: {Bike: d => `${d.brand} ${d.model}`, Size: "size_label", Published: "published", Calculated: "calculated"},
           tip: true})
       ]
@@ -117,9 +117,9 @@ viewof zBike = Inputs.select(["(none)", ...zBikes], {label: "Highlight a bike", 
     x: {label: "Reach (mm) →", domain: [340, 460], grid: true},
     y: {label: "↑ Stack (mm)", domain: yDom, grid: true},
     marks: [
-      Plot.areaY(centiles, {x: "reach", y1: "p5", y2: "p95", fill: "#7a5c43", fillOpacity: 0.10}),
-      Plot.areaY(centiles, {x: "reach", y1: "p25", y2: "p75", fill: "#7a5c43", fillOpacity: 0.18}),
-      Plot.line(centiles, {x: "reach", y: "p50", stroke: "#7a5c43", strokeWidth: 2}),
+      Plot.areaY(centiles, {x: "reach", y1: "p5", y2: "p95", fill: "#526340", fillOpacity: 0.10}),
+      Plot.areaY(centiles, {x: "reach", y1: "p25", y2: "p75", fill: "#526340", fillOpacity: 0.18}),
+      Plot.line(centiles, {x: "reach", y: "p50", stroke: "#526340", strokeWidth: 2}),
       Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p95", text: () => "95th", dx: -2, dy: -6, textAnchor: "end", fill: "#5A544A"}),
       Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p50", text: () => "50th", dx: -2, dy: -6, textAnchor: "end", fill: "#5A544A"}),
       Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p5", text: () => "5th", dx: -2, dy: -6, textAnchor: "end", fill: "#5A544A"}),
@@ -187,8 +187,8 @@ ebPlot(Plot, {
   x: {label: "Rider height (cm) →", domain: [145, 205], grid: true},
   y: {label: "↑ Bikes (of 24) with a size that fits", domain: [0, 24], grid: true},
   marks: [
-    Plot.areaY(access, {x: "height", y: "fitsOrNear", fill: "#7a5c43", fillOpacity: 0.15, curve: "step"}),
-    Plot.lineY(access, {x: "height", y: "fits", stroke: "#7a5c43", strokeWidth: 2.5, curve: "step"}),
+    Plot.areaY(access, {x: "height", y: "fitsOrNear", fill: "#526340", fillOpacity: 0.15, curve: "step"}),
+    Plot.lineY(access, {x: "height", y: "fits", stroke: "#526340", strokeWidth: 2.5, curve: "step"}),
     Plot.ruleX([153, 162, 176, 188], {stroke: "#5A544A", strokeDasharray: "3,3"}),
     Plot.text([[153, "5th pct woman"], [162, "average woman"], [176, "average man"], [188, "95th pct man"]], {x: d => d[0], y: 0.6, text: d => d[1], rotate: -90, textAnchor: "start", dx: -5, fontSize: 10.5, fill: "#5A544A", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
     Plot.tip(access, Plot.pointerX({x: "height", y: "fits", title: d => `${d.height} cm: ${d.fits} bikes have a size that fits; ${d.fitsOrNear} have one that fits or is close`}))
@@ -232,7 +232,7 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
       ...ref,
       Plot.link(data, {x1: sKey, x2: lKey, y1: "label", y2: "label", stroke: "#DCD4C4", strokeWidth: 2}),
       Plot.dot(data, {x: lKey, y: "label", r: 5, fill: "#ffffff", stroke: "#111111", strokeWidth: 1.5, title: d => `Largest (${d.largeSize}): ${d[lKey]?.toFixed(1)}${unit}`, tip: true}),
-      Plot.dot(data, {x: sKey, y: "label", r: 5, fill: "#7a5c43", title: d => `Smallest (${d.smallSize}): ${d[sKey]?.toFixed(1)}${unit}`, tip: true})
+      Plot.dot(data, {x: sKey, y: "label", r: 5, fill: "#526340", title: d => `Smallest (${d.smallSize}): ${d[sKey]?.toFixed(1)}${unit}`, tip: true})
     ]
   });
 }
@@ -349,7 +349,7 @@ genLabel = d => d.is_current ? `Current (${d.model})` : `${d.chart_year} chart: 
 genColour = (d, all) => {
   if (d.is_current) return "#111111";
   const older = all.filter(g => !g.is_current).sort((a, b) => a.chart_year - b.chart_year);
-  return older.length > 1 && older.indexOf(older.find(g => g.chart_year === d.chart_year)) === older.length - 1 ? "#7a5c43" : "#c19a6b";
+  return older.length > 1 && older.indexOf(older.find(g => g.chart_year === d.chart_year)) === older.length - 1 ? "#526340" : "#B7C48F";
 }
 ```
 
@@ -437,8 +437,8 @@ viewof trendMeasure = Inputs.radio(new Map([["Head angle", "head_tube_angle"], [
     y: {label: null, domain: byLine.map(d => d.lineage), tickFormat: l => width < 520 ? l.replace(/^(Norco|Trek|Specialized|Canyon|Cannondale|Giant) /, "") : l},
     marks: [
       Plot.link(byLine, {x1: d => d.first[trendMeasure], x2: d => d.last[trendMeasure], y1: "lineage", y2: "lineage", stroke: "#DCD4C4", strokeWidth: 2, markerEnd: "arrow"}),
-      Plot.dot(middles, {x: trendMeasure, y: "lineage", r: 4, fill: "#7a5c43"}),
-      Plot.dot(byLine, {x: d => d.first[trendMeasure], y: "lineage", r: 5.5, fill: "#c19a6b"}),
+      Plot.dot(middles, {x: trendMeasure, y: "lineage", r: 4, fill: "#526340"}),
+      Plot.dot(byLine, {x: d => d.first[trendMeasure], y: "lineage", r: 5.5, fill: "#B7C48F"}),
       Plot.dot(byLine, {x: d => d.last[trendMeasure], y: "lineage", r: 5.5, fill: "#111111"}),
       Plot.tip(byLine.flatMap(b => [b.first, ...b.middle, b.last]), Plot.pointer({x: trendMeasure, y: "lineage", maxRadius: 12, lineWidth: 40,
         title: d => `${genLabel(d)}\n${fmt(d[trendMeasure])}`}))

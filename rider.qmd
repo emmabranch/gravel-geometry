@@ -163,7 +163,7 @@ sizeGrid = {
   const vb = sharedViewBox(gridResults.map(d => ({row: d.row, rider: d.r})));
   const wrap = html`<div class="size-grid"></div>`;
   for (const d of gridResults) {
-    const {markup} = bikeRiderMarkup(d.row, d.r, {colour: "#7a5c43"});
+    const {markup} = bikeRiderMarkup(d.row, d.r, {colour: "#526340"});
     const tile = html`<figure class="size-tile ${verdictClass(d.fit.verdict)}">
       <figcaption><strong>Size ${d.row.size_label}</strong><span class="verdict">${d.fit.verdict}</span></figcaption>
     </figure>`;

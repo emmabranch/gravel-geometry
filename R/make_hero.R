@@ -97,12 +97,12 @@ css <- paste0(
   "animation:glow ", f1(cycle), "s linear infinite;}",
   ".bike circle{stroke-width:2.4;}",
   "@keyframes glow{0%{stroke:#ffffff;stroke-opacity:0.10;}",
-  pct(on_start), "{stroke:#e2c9a6;stroke-opacity:0.10;}",
-  pct(on_peak), "{stroke:#e2c9a6;stroke-opacity:1;stroke-width:5;}",
-  pct(on_end), "{stroke:#e2c9a6;stroke-opacity:1;stroke-width:5;}",
+  pct(on_start), "{stroke:#AEB7FD;stroke-opacity:0.10;}",
+  pct(on_peak), "{stroke:#AEB7FD;stroke-opacity:1;stroke-width:5;}",
+  pct(on_end), "{stroke:#AEB7FD;stroke-opacity:1;stroke-width:5;}",
   pct(off_end), "{stroke:#ffffff;stroke-opacity:0.10;}",
   "100%{stroke:#ffffff;stroke-opacity:0.10;}}",
-  ".name{fill:#e2c9a6;fill-opacity:0;font:600 54px Inter,Helvetica,Arial,sans-serif;text-anchor:end;",
+  ".name{fill:#526340;fill-opacity:0;font:600 54px Inter,Helvetica,Arial,sans-serif;text-anchor:end;",
   "animation:label ", f1(cycle), "s linear infinite;}",
   "@keyframes label{0%{fill-opacity:0;}", pct(on_peak), "{fill-opacity:1;}",
   pct(on_end), "{fill-opacity:1;}", pct(off_end), "{fill-opacity:0;}100%{fill-opacity:0;}}",
@@ -122,3 +122,22 @@ svg <- paste0(
 dir.create(here::here("figures"), showWarnings = FALSE)
 writeLines(svg, here::here("figures", "hero-bikes.svg"))
 cat("Wrote figures/hero-bikes.svg:", n, "bikes, one loop every", cycle, "seconds\n")
+
+# ---- Stripes behind the bikes -------------------------------------------------
+# One stripe per frame size (default setting), grouped by bike (brand, model,
+# smallest to largest size) and coloured by trail: pale sand for twitchy race
+# geometry, through sage and periwinkle, to deep periwinkle for steady tourers.
+all_sizes <- geo |>
+  filter(is_default_config, !is.na(trail_calc)) |>
+  arrange(brand, model, size_order)
+stripe_pal <- scales::col_numeric(c("#E9E0BC", "#B7C48F", "#AEB7FD", "#5B5FBF"),
+                                  domain = range(all_sizes$trail_calc))
+stripes <- paste0(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ', nrow(all_sizes), ' 1" ',
+  'preserveAspectRatio="none" aria-hidden="true">',
+  paste(sprintf('<rect x="%d" y="0" width="1" height="1" fill="%s"/>',
+                seq_len(nrow(all_sizes)) - 1, stripe_pal(all_sizes$trail_calc)), collapse = ""),
+  "</svg>"
+)
+writeLines(stripes, here::here("figures", "hero-stripes.svg"))
+cat("Wrote figures/hero-stripes.svg:", nrow(all_sizes), "stripes\n")

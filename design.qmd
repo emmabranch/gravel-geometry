@@ -228,7 +228,7 @@ viewof compareWith = {
 
 ```{ojs}
 designDrawing = {
-  const items = [{row: custom, rider: customRider, colour: "#7a5c43", name: "Your design"}];
+  const items = [{row: custom, rider: customRider, colour: "#526340", name: "Your design"}];
   if (compareWith) items.push({row: compareWith, rider: riderOnBike(compareWith, riderIn, setup), colour: "#E0431B", name: `${compareWith.label}, size ${compareWith.size_label}`});
   const vb = sharedViewBox(items.map(i => ({row: i.row, rider: i.rider})));
   // production bike first, faint, so the design sits on top
@@ -248,7 +248,7 @@ designDrawing = {
 ```{ojs}
 exportButtons(() => designDrawing.querySelector("svg"), {
   title: "My gravel bike design",
-  key: [{colour: "#7a5c43", text: "Your design"}, ...(compareWith ? [{colour: "#E0431B", text: `${compareWith.label}, size ${compareWith.size_label}`}] : [])],
+  key: [{colour: "#526340", text: "Your design"}, ...(compareWith ? [{colour: "#E0431B", text: `${compareWith.label}, size ${compareWith.size_label}`}] : [])],
   source: "drawn to scale; production bikes from manufacturers' published geometry",
   note: `Stack ${stack} mm, reach ${reach} mm, head angle ${hta}°, trail ${custom.trail_calc.toFixed(0)} mm, wheelbase ${custom.wheelbase.toFixed(0)} mm, with a ${heightCm} cm rider.`
 }, fileName("my-design", `stack ${stack} reach ${reach}`))
