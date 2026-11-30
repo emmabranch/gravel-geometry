@@ -2,38 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://emmabranch.github.io/gravel-geometry/methods.html</loc>
-    <lastmod>2026-11-23T22:38:11.358Z</lastmod>
+    <lastmod>2026-11-30T23:42:19.909Z</lastmod>
   </url>
   <url>
-    <loc>https://emmabranch.github.io/gravel-geometry/handling.html</loc>
-    <lastmod>2026-11-30T00:36:39.578Z</lastmod>
+    <loc>https://emmabranch.github.io/gravel-geometry/modern.html</loc>
+    <lastmod>2026-11-30T23:34:03.997Z</lastmod>
   </url>
   <url>
-    <loc>https://emmabranch.github.io/gravel-geometry/fit.html</loc>
-    <lastmod>2026-11-23T22:38:09.933Z</lastmod>
-  </url>
-  <url>
-    <loc>https://emmabranch.github.io/gravel-geometry/compare.html</loc>
-    <lastmod>2026-11-25T01:41:41.977Z</lastmod>
-  </url>
-  <url>
-    <loc>https://emmabranch.github.io/gravel-geometry/index.html</loc>
-    <lastmod>2026-11-30T00:36:39.554Z</lastmod>
-  </url>
-  <url>
-    <loc>https://emmabranch.github.io/gravel-geometry/explore.html</loc>
-    <lastmod>2026-11-25T01:41:41.980Z</lastmod>
+    <loc>https://emmabranch.github.io/gravel-geometry/design.html</loc>
+    <lastmod>2026-11-30T23:42:18.329Z</lastmod>
   </url>
   <url>
     <loc>https://emmabranch.github.io/gravel-geometry/rider.html</loc>
     <lastmod>2026-11-30T00:36:39.588Z</lastmod>
   </url>
   <url>
-    <loc>https://emmabranch.github.io/gravel-geometry/design.html</loc>
-    <lastmod>2026-11-30T00:36:39.568Z</lastmod>
+    <loc>https://emmabranch.github.io/gravel-geometry/explore.html</loc>
+    <lastmod>2026-11-30T23:42:18.859Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/gravel-geometry/index.html</loc>
+    <lastmod>2026-11-30T23:42:19.653Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/gravel-geometry/compare.html</loc>
+    <lastmod>2026-11-25T01:41:41.977Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/gravel-geometry/fit.html</loc>
+    <lastmod>2026-11-30T23:42:19.420Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/gravel-geometry/handling.html</loc>
+    <lastmod>2026-11-30T00:36:39.578Z</lastmod>
   </url>
   <url>
     <loc>https://emmabranch.github.io/gravel-geometry/epi.html</loc>
-    <lastmod>2026-11-30T00:36:39.574Z</lastmod>
+    <lastmod>2026-11-30T23:42:18.629Z</lastmod>
   </url>
 </urlset>

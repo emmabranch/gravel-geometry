@@ -3,7 +3,7 @@ title: "Fit matcher"
 description: "Type in where your saddle and handlebar sit now, and see what every size of every bike would need to put you in the same place."
 ---
 
-If you're happy with how your current bike fits, the useful question about a new one is: which size puts my saddle and handlebar in the same place, and what stem, spacers, and seatpost would that take? Type in your numbers, or start from a bike on this site, and the matcher works it out for every size of all 24 bikes.
+If you're happy with how your current bike fits, the useful question about a new one is: which size puts my saddle and handlebar in the same place, and what stem, spacers, and seatpost would that take? Type in your numbers, or start from a bike on this site, and the matcher works it out for every size of all 25 bikes.
 
 ::: {.estimate-banner}
 It matches positions, not handling. Two bikes that put your hands in the same place can still steer quite differently, so check the [Handling](handling.qmd) and [Compare](compare.qmd) pages too.
@@ -116,7 +116,7 @@ shareButton({ref: refBike, rs: refSize, sh: saddleH, sb: setbackMm, bm: barMode,
 ```{ojs}
 matchSummary = {
   const n = l => results.best.filter(m => m.level === l).length;
-  return md`**${n("match")} of 24 bikes** have a size that matches with ordinary parts${n("unusual") ? `, **${n("unusual")}** need something unusual` : ""}${n("no") ? `, and **${n("no")}** can't put you in the same place` : ""}.`;
+  return md`**${n("match")} of ${results.best.length} bikes** have a size that matches with ordinary parts${n("unusual") ? `, **${n("unusual")}** need something unusual` : ""}${n("no") ? `, and **${n("no")}** can't put you in the same place` : ""}.`;
 }
 ```
 

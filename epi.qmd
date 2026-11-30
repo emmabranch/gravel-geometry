@@ -11,15 +11,9 @@ Epidemiologists spend a lot of time asking whether two measurements agree, where
 
 ```{ojs}
 //| output: false
-// Shared chart settings from the brand kit (Space Mono axes and defaults)
-import {ebPlot} from "./js/eb_charts.js"
-```
-
-```{ojs}
-//| output: false
-categoryColours = new Map([["race", "#2340FF"], ["all-round", "#E0431B"], ["adventure", "#00664B"]])
+categoryColours = new Map([["race", "#2a6fb0"], ["all-round", "#e0a030"], ["adventure", "#a03a6a"]])
 categoryNames = ({"race": "Race", "all-round": "All-round", "adventure": "Adventure"})
-plotStyle = ({fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: "12px", color: "#111111"})
+plotStyle = ({fontFamily: "Inter, sans-serif", fontSize: "12px", color: "#1f2a33"})
 
 // Nudge labels so they don't overlap: place them one by one, and move a label
 // down (in 13 px steps) while it overlaps a label already placed. Needs the
@@ -59,15 +53,15 @@ measureOrder = ["Wheelbase", "Fork offset", "Trail", "Top tube"]
     const d = agreement.filter(r => r.measure === m);
     const s = agreementSummary.find(r => r.measure === m);
     const lim = Math.max(8, ...d.map(r => Math.abs(r.diff))) * 1.1;
-    const plot = ebPlot(Plot, {
+    const plot = Plot.plot({
       width: 480, height: 260, marginLeft: 40, marginBottom: 36, style: plotStyle,
       x: {label: `Average of the two (mm) →`, nice: true, grid: true},
       y: {label: "↑ Calculated − published (mm)", domain: [-lim, lim], grid: true},
       marks: [
-        Plot.ruleY([0], {stroke: "#DCD4C4"}),
-        Plot.ruleY([s.bias], {stroke: "#111111", strokeWidth: 1.5}),
-        Plot.ruleY([s.loa_low, s.loa_high], {stroke: "#111111", strokeDasharray: "4,3"}),
-        Plot.dot(d, {x: "mean", y: "diff", r: 3.5, fill: "#526340", fillOpacity: 0.7, stroke: "#fff", strokeWidth: 0.8,
+        Plot.ruleY([0], {stroke: "#c9d6e0"}),
+        Plot.ruleY([s.bias], {stroke: "#0b2233", strokeWidth: 1.5}),
+        Plot.ruleY([s.loa_low, s.loa_high], {stroke: "#0b2233", strokeDasharray: "4,3"}),
+        Plot.dot(d, {x: "mean", y: "diff", r: 3.5, fill: "#7a5c43", fillOpacity: 0.7, stroke: "#fff", strokeWidth: 0.8,
           channels: {Bike: d => `${d.brand} ${d.model}`, Size: "size_label", Published: "published", Calculated: "calculated"},
           tip: true})
       ]
@@ -90,7 +84,7 @@ measureOrder = ["Wheelbase", "Fork offset", "Trail", "Top tube"]
 
 *Method: reference centiles from quantile regression, the technique behind paediatric growth charts.*
 
-A growth chart shows the range of heights children usually have at each age. Here, the shaded bands show the range of stack that bikes usually have at each reach, across all 135 production sizes. A size above the 95th centile is unusually tall for its length. Below the 5th, it's unusually low.
+A growth chart shows the range of heights children usually have at each age. Here, the shaded bands show the range of stack that bikes usually have at each reach, across all 141 production sizes. A size above the 95th centile is unusually tall for its length. Below the 5th, it's unusually low.
 
 ```{ojs}
 //| output: false
@@ -112,22 +106,22 @@ viewof zBike = Inputs.select(["(none)", ...zBikes], {label: "Highlight a bike", 
   const W = Math.min(width, 1000), Hh = 440, yDom = [460, 690];
   const outliers = nudge(zscores.filter(d => d.band !== "within 5th to 95th").map(d => ({...d, lab: `${d.model} ${d.size_label}`})),
     {x: "reach", y: "stack", text: "lab", xDomain: [340, 460], yDomain: yDom, width: W, height: Hh});
-  return ebPlot(Plot, {
+  return Plot.plot({
     width: W, height: Hh, marginLeft: 50, style: plotStyle,
     x: {label: "Reach (mm) →", domain: [340, 460], grid: true},
     y: {label: "↑ Stack (mm)", domain: yDom, grid: true},
     marks: [
-      Plot.areaY(centiles, {x: "reach", y1: "p5", y2: "p95", fill: "#526340", fillOpacity: 0.10}),
-      Plot.areaY(centiles, {x: "reach", y1: "p25", y2: "p75", fill: "#526340", fillOpacity: 0.18}),
-      Plot.line(centiles, {x: "reach", y: "p50", stroke: "#526340", strokeWidth: 2}),
-      Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p95", text: () => "95th", dx: -2, dy: -6, textAnchor: "end", fill: "#5A544A"}),
-      Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p50", text: () => "50th", dx: -2, dy: -6, textAnchor: "end", fill: "#5A544A"}),
-      Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p5", text: () => "5th", dx: -2, dy: -6, textAnchor: "end", fill: "#5A544A"}),
+      Plot.areaY(centiles, {x: "reach", y1: "p5", y2: "p95", fill: "#7a5c43", fillOpacity: 0.10}),
+      Plot.areaY(centiles, {x: "reach", y1: "p25", y2: "p75", fill: "#7a5c43", fillOpacity: 0.18}),
+      Plot.line(centiles, {x: "reach", y: "p50", stroke: "#7a5c43", strokeWidth: 2}),
+      Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p95", text: () => "95th", dx: -2, dy: -6, textAnchor: "end", fill: "#5b7083"}),
+      Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p50", text: () => "50th", dx: -2, dy: -6, textAnchor: "end", fill: "#5b7083"}),
+      Plot.text(centiles.filter(d => d.reach === 458), {x: "reach", y: "p5", text: () => "5th", dx: -2, dy: -6, textAnchor: "end", fill: "#5b7083"}),
       Plot.dot(zscores, {x: "reach", y: "stack", r: 3.5, fill: d => categoryColours.get(d.category), fillOpacity: zBike === "(none)" ? 0.85 : 0.3, stroke: "#fff", strokeWidth: 0.8}),
-      Plot.text(outliers, {x: "reach", y: "_yl", text: "lab", dx: 8, textAnchor: "start", fontSize: 11, fill: "#111111", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
-      Plot.line(hi, {x: "reach", y: "stack", sort: "size_order", stroke: "#111111", strokeWidth: 2}),
-      Plot.dot(hi, {x: "reach", y: "stack", r: 5.5, fill: "#111111", stroke: "#fff", strokeWidth: 1.5}),
-      Plot.text(hi, {x: "reach", y: "stack", text: d => `${d.size_label}: z ${d.z > 0 ? "+" : ""}${d.z.toFixed(1)}`, dx: 9, textAnchor: "start", fontSize: 11, fontWeight: 600, fill: "#111111", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
+      Plot.text(outliers, {x: "reach", y: "_yl", text: "lab", dx: 8, textAnchor: "start", fontSize: 11, fill: "#1f2a33", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
+      Plot.line(hi, {x: "reach", y: "stack", sort: "size_order", stroke: "#0b2233", strokeWidth: 2}),
+      Plot.dot(hi, {x: "reach", y: "stack", r: 5.5, fill: "#0b2233", stroke: "#fff", strokeWidth: 1.5}),
+      Plot.text(hi, {x: "reach", y: "stack", text: d => `${d.size_label}: z ${d.z > 0 ? "+" : ""}${d.z.toFixed(1)}`, dx: 9, textAnchor: "start", fontSize: 11, fontWeight: 600, fill: "#0b2233", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
       Plot.tip(zscores, Plot.pointer({x: "reach", y: "stack", maxRadius: 10, lineWidth: 40,
         title: d => `${d.label}, size ${d.size_label}\nStack ${d.stack} mm, reach ${d.reach} mm\nz-score ${d.z > 0 ? "+" : ""}${d.z.toFixed(2)} (${d.band})`}))
     ]
@@ -138,11 +132,11 @@ viewof zBike = Inputs.select(["(none)", ...zBikes], {label: "Highlight a bike", 
 
 [Bands: 5th to 95th centile (light) and 25th to 75th (darker), with the median line. The z-score is the distance from the median line in robust standard deviations (interquartile range ÷ 1.349), so ±1.645 marks the 5th and 95th centiles.]{.data-note}
 
-**What it shows.** Almost every size (129 of 135) falls inside the 5th to 95th centile band. The sizes outside it make sense:
+**What it shows.** Almost every size (134 of 141) falls inside the 5th to 95th centile band, and none falls below it. The sizes above it make sense:
 
 - **The tallest Salsa Cutthroat sizes**, a drop-bar mountain bike built for long-distance touring, with a tall suspension-corrected fork.
 - **The largest Cannondale Topstone and Specialized Diverge**, which both have suspension in or under the front end.
-- **The smallest Factor ELARA**, below the 5th centile: an aero race bike that keeps its small size low.
+- **The largest Trek Checkpoint**, whose stack keeps rising on its biggest size while its reach grows only a little.
 
 ## 3. Do smaller riders get the same bike? {#study-3}
 
@@ -158,7 +152,7 @@ bikes = raw.map(d => ({...d, is_default_config: d.is_default_config === true || 
 production = bikes.filter(d => d.is_default_config)
 byBike = d3.groups(production, d => d.label).map(([label, rows]) => ({label, category: rows[0].category, rows: rows.sort((a, b) => a.size_order - b.size_order)}))
 
-// For each height, how many of the 24 bikes have at least one size the model rates "fits"
+// For each height, how many of the bikes have at least one size the model rates "fits"
 access = d3.range(145, 206, 1).map(h => {
   let fits = 0, fitsOrNear = 0;
   for (const b of byBike) {
@@ -182,15 +176,15 @@ median = a => d3.median(a)
 ### How many bikes come in a size that fits?
 
 ```{ojs}
-ebPlot(Plot, {
+Plot.plot({
   width: Math.min(width, 900), height: 300, marginLeft: 44, style: plotStyle,
   x: {label: "Rider height (cm) →", domain: [145, 205], grid: true},
-  y: {label: "↑ Bikes (of 24) with a size that fits", domain: [0, 24], grid: true},
+  y: {label: `↑ Bikes (of ${byBike.length}) with a size that fits`, domain: [0, byBike.length], grid: true},
   marks: [
-    Plot.areaY(access, {x: "height", y: "fitsOrNear", fill: "#526340", fillOpacity: 0.15, curve: "step"}),
-    Plot.lineY(access, {x: "height", y: "fits", stroke: "#526340", strokeWidth: 2.5, curve: "step"}),
-    Plot.ruleX([153, 162, 176, 188], {stroke: "#5A544A", strokeDasharray: "3,3"}),
-    Plot.text([[153, "5th pct woman"], [162, "average woman"], [176, "average man"], [188, "95th pct man"]], {x: d => d[0], y: 0.6, text: d => d[1], rotate: -90, textAnchor: "start", dx: -5, fontSize: 10.5, fill: "#5A544A", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
+    Plot.areaY(access, {x: "height", y: "fitsOrNear", fill: "#7a5c43", fillOpacity: 0.15, curve: "step"}),
+    Plot.lineY(access, {x: "height", y: "fits", stroke: "#7a5c43", strokeWidth: 2.5, curve: "step"}),
+    Plot.ruleX([153, 162, 176, 188], {stroke: "#5b7083", strokeDasharray: "3,3"}),
+    Plot.text([[153, "5th pct woman"], [162, "average woman"], [176, "average man"], [188, "95th pct man"]], {x: d => d[0], y: 0.6, text: d => d[1], rotate: -90, textAnchor: "start", dx: -5, fontSize: 10.5, fill: "#5b7083", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
     Plot.tip(access, Plot.pointerX({x: "height", y: "fits", title: d => `${d.height} cm: ${d.fits} bikes have a size that fits; ${d.fitsOrNear} have one that fits or is close`}))
   ]
 })
@@ -201,9 +195,9 @@ ebPlot(Plot, {
 ```{ojs}
 {
   const at = h => access.find(d => d.height === h);
-  const all = access.filter(d => d.fits === 24);
+  const all = access.filter(d => d.fits === byBike.length);
   const lowest = access.find(d => d.fits >= 20)?.height, highest = [...access].reverse().find(d => d.fits >= 20)?.height;
-  return md`**What it shows.** Riders near the middle are well served. **Every one of the 24 bikes** comes in a size that fits riders from **${all[0].height} to ${all.at(-1).height} cm**, which covers both the 5th-percentile woman (153 cm, ${at(153).fits} bikes) and nearly the 95th-percentile man (188 cm, ${at(188).fits} bikes).
+  return md`**What it shows.** Riders near the middle are well served. **Every one of the ${byBike.length} bikes** comes in a size that fits riders from **${all[0].height} to ${all.at(-1).height} cm**, which covers both the 5th-percentile woman (153 cm, ${at(153).fits} bikes) and nearly the 95th-percentile man (188 cm, ${at(188).fits} bikes).
 
 Beyond that, choice falls away quickly at both ends: **${at(145).fits}** bikes fit a 145 cm rider and **${at(149).fits}** a 149 cm rider; at the top, **${at(195).fits}** fit a 195 cm rider and **${at(201).fits}** a 201 cm rider. At least 20 bikes fit riders from ${lowest} to ${highest} cm. The model is least certain at these extremes, so treat the exact counts there as rough.`;
 }
@@ -223,16 +217,16 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
   const unit = endMeasure === "hta" || endMeasure === "sta" ? "°" : " mm";
   const sKey = endMeasure + "S", lKey = endMeasure + "L";
   const data = [...ends].sort((a, b) => (a[sKey] - a[lKey]) - (b[sKey] - b[lKey]));
-  const ref = endMeasure === "toe" ? [Plot.ruleX([90], {stroke: "#A3241A", strokeDasharray: "4,3"}), Plot.text([90], {x: d => d, frameAnchor: "top", text: () => "90 mm: about where a shoe reaches", dy: -10, textAnchor: "middle", fontSize: 10.5, fill: "#7a2508"})] : [];
-  return ebPlot(Plot, {
+  const ref = endMeasure === "toe" ? [Plot.ruleX([90], {stroke: "#b33a0e", strokeDasharray: "4,3"}), Plot.text([90], {x: d => d, frameAnchor: "top", text: () => "90 mm: about where a shoe reaches", dy: -10, textAnchor: "middle", fontSize: 10.5, fill: "#7a2508"})] : [];
+  return Plot.plot({
     width: Math.min(width, 1000), height: 24 * data.length + 70, marginTop: 30, marginLeft: 200, style: plotStyle,
     x: {label: `${{toe: "Toe clearance", trail: "Trail (700 × 45)", hta: "Head angle", sta: "Seat angle"}[endMeasure]} (${unit.trim()}) →`, grid: true, nice: true},
     y: {label: null, domain: data.map(d => d.label)},
     marks: [
       ...ref,
-      Plot.link(data, {x1: sKey, x2: lKey, y1: "label", y2: "label", stroke: "#DCD4C4", strokeWidth: 2}),
-      Plot.dot(data, {x: lKey, y: "label", r: 5, fill: "#ffffff", stroke: "#111111", strokeWidth: 1.5, title: d => `Largest (${d.largeSize}): ${d[lKey]?.toFixed(1)}${unit}`, tip: true}),
-      Plot.dot(data, {x: sKey, y: "label", r: 5, fill: "#526340", title: d => `Smallest (${d.smallSize}): ${d[sKey]?.toFixed(1)}${unit}`, tip: true})
+      Plot.link(data, {x1: sKey, x2: lKey, y1: "label", y2: "label", stroke: "#c9d6e0", strokeWidth: 2}),
+      Plot.dot(data, {x: lKey, y: "label", r: 5, fill: "#ffffff", stroke: "#0b2233", strokeWidth: 1.5, title: d => `Largest (${d.largeSize}): ${d[lKey]?.toFixed(1)}${unit}`, tip: true}),
+      Plot.dot(data, {x: sKey, y: "label", r: 5, fill: "#7a5c43", title: d => `Smallest (${d.smallSize}): ${d[sKey]?.toFixed(1)}${unit}`, tip: true})
     ]
   });
 }
@@ -250,9 +244,9 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
   const staSteep = ends.filter(d => d.staS > d.staL + 0.25).length;
   return md`**What it shows.** The differences between a model's smallest and largest sizes mostly land on the smallest riders.
 
-- **Toe overlap is a small-size problem.** ${toeSmall} of 24 smallest sizes leave less than 90 mm between pedal and tyre, the rough length of a shoe ahead of the pedal axle. ${toeLarge === 0 ? "None of the largest sizes do." : `Only ${toeLarge} of the largest sizes do.`} Median toe clearance is ${median(ends.map(d => d.toeS)).toFixed(0)} mm in the smallest sizes and ${median(ends.map(d => d.toeL)).toFixed(0)} mm in the largest.
-- **Small sizes often steer differently.** ${htaSlack} of 24 bikes give their smallest size a slacker head angle than their largest, usually to make room for the front wheel, and ${trailUp} give it noticeably more trail (over 3 mm). So the smallest rider on a given model may get steadier, slower steering than the brand's marketing describes.
-- **Seat angles go the other way.** ${staSteep} of 24 bikes give their smallest size a steeper seat angle, which moves a shorter rider forward over the pedals.`;
+- **Toe overlap is a small-size problem.** ${toeSmall} of ${ends.length} smallest sizes leave less than 90 mm between pedal and tyre, the rough length of a shoe ahead of the pedal axle. ${toeLarge === 0 ? "None of the largest sizes do." : `Only ${toeLarge} of the largest sizes do.`} Median toe clearance is ${median(ends.map(d => d.toeS)).toFixed(0)} mm in the smallest sizes and ${median(ends.map(d => d.toeL)).toFixed(0)} mm in the largest.
+- **Small sizes often steer differently.** ${htaSlack} of ${ends.length} bikes give their smallest size a slacker head angle than their largest, usually to make room for the front wheel, and ${trailUp} give it noticeably more trail (over 3 mm). So the smallest rider on a given model may get steadier, slower steering than the brand's marketing describes.
+- **Seat angles go the other way.** ${staSteep} of ${ends.length} bikes give their smallest size a steeper seat angle, which moves a shorter rider forward over the pedals.`;
 }
 ```
 
@@ -260,7 +254,7 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
 
 *Method: unsupervised clustering against an assigned label, with agreement measured by Cohen's kappa, much as a diagnostic label is checked against an independent classification.*
 
-This site sorts bikes into race, all-round, and adventure, based on how each manufacturer describes them. Here, the 24 bikes are grouped again using geometry alone, then the two groupings are compared. Each bike is described by its middle size on six measures that don't depend on size: stack-to-reach ratio, head angle, trail, chainstay length, BB drop, and tyre clearance. They are clustered into three groups (Ward's method on standardised values).
+This site sorts bikes into race, all-round, and adventure, based on how each manufacturer describes them. Here, the 25 bikes are grouped again using geometry alone, then the two groupings are compared. Each bike is described by its middle size on six measures that don't depend on size: stack-to-reach ratio, head angle, trail, chainstay length, BB drop, and tyre clearance. They are clustered into three groups (Ward's method on standardised values).
 
 ```{ojs}
 //| output: false
@@ -276,15 +270,15 @@ cs = Object.fromEntries(clusterSummary.map(d => [d.item, d.value]))
 {
   const W = Math.min(width, 1000), Hh = 480, xDom = [-6, 3.5], yDom = [-2.6, 2.3];
   const labelled = nudge(clusters.map(d => ({...d, lab: d.model})), {x: "pc1", y: "pc2", text: "lab", xDomain: xDom, yDomain: yDom, width: W, height: Hh, marginBottom: 46, dx: 10});
-  return ebPlot(Plot, {
+  return Plot.plot({
     width: W, height: Hh, marginLeft: 50, marginBottom: 46, style: plotStyle,
     x: {label: `First component (${cs.pc1_var}% of variation) →`, domain: xDom, grid: true},
     y: {label: `↑ Second component (${cs.pc2_var}%)`, domain: yDom, grid: true},
     symbol: {domain: ["race", "all-round", "adventure"], range: ["circle", "square", "triangle"]},
     marks: [
-      Plot.link(labelled.filter(d => d._dy > 0), {x1: "pc1", y1: "pc2", x2: "pc1", y2: "_yl", stroke: "#DCD4C4"}),
-      Plot.dot(clusters, {x: "pc1", y: "pc2", r: 7, fill: d => categoryColours.get(d.category), symbol: "data_label", stroke: d => d.agrees ? "#ffffff" : "#111111", strokeWidth: d => d.agrees ? 1 : 2.5}),
-      Plot.text(labelled, {x: "pc1", y: "_yl", text: "lab", dx: 10, textAnchor: "start", fontSize: 10.5, fill: "#111111", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
+      Plot.link(labelled.filter(d => d._dy > 0), {x1: "pc1", y1: "pc2", x2: "pc1", y2: "_yl", stroke: "#c9d6e0"}),
+      Plot.dot(clusters, {x: "pc1", y: "pc2", r: 7, fill: d => categoryColours.get(d.category), symbol: "data_label", stroke: d => d.agrees ? "#ffffff" : "#0b2233", strokeWidth: d => d.agrees ? 1 : 2.5}),
+      Plot.text(labelled, {x: "pc1", y: "_yl", text: "lab", dx: 10, textAnchor: "start", fontSize: 10.5, fill: "#1f2a33", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke"}),
       // Tooltip only when the pointer is on or right next to a dot, so it never shows a neighbouring bike
       Plot.tip(clusters, Plot.pointer({x: "pc1", y: "pc2", maxRadius: 12, lineWidth: 40,
         title: d => `${d.brand} ${d.model}\nSite label: ${categoryNames[d.category]}\nGeometry group: ${categoryNames[d.data_label]}-like\n${d.agrees ? "The two agree" : "The two disagree"}`}))
@@ -328,7 +322,7 @@ cs = Object.fromEntries(clusterSummary.map(d => [d.item, d.value]))
 - **"Adventure" barely exists as a geometry.** The adventure-like group holds only ${advAlone.map(d => `the ${d.brand} ${d.model}`).join(" and ")}, a drop-bar mountain bike. The other adventure bikes look like all-round bikes on these six measures. What makes them "adventure" is mostly mounts, tyre size, and intent, not frame geometry.
 - **Several all-round bikes are race-shaped**: ${disagree.filter(d => d.category === "all-round" && d.data_label === "race").map(d => `${d.brand} ${d.model}`).join(", ")}.
 
-With only 24 bikes and three groups chosen in advance, this is a description, not a test. A different set of bikes, or different measures, would move some of them.`;
+With only ${cs.n_bikes} bikes and three groups chosen in advance, this is a description, not a test. A different set of bikes, or different measures, would move some of them.`;
 }
 ```
 
@@ -347,9 +341,9 @@ overTimeSizes = FileAttachment("data/epi_over_time_sizes.csv").csv({typed: true}
 lineages = Array.from(new Set(overTime.map(d => d.lineage))).sort((a, b) => a.localeCompare(b))
 genLabel = d => d.is_current ? `Current (${d.model})` : `${d.chart_year} chart: ${d.generation}`
 genColour = (d, all) => {
-  if (d.is_current) return "#111111";
+  if (d.is_current) return "#0b2233";
   const older = all.filter(g => !g.is_current).sort((a, b) => a.chart_year - b.chart_year);
-  return older.length > 1 && older.indexOf(older.find(g => g.chart_year === d.chart_year)) === older.length - 1 ? "#526340" : "#B7C48F";
+  return older.length > 1 && older.indexOf(older.find(g => g.chart_year === d.chart_year)) === older.length - 1 ? "#7a5c43" : "#c19a6b";
 }
 ```
 
@@ -377,13 +371,13 @@ viewof lineagePick = Inputs.select(lineages, {label: "Bike", value: "Norco Searc
   const legend = gens.map(g => `<span class="gen-key"><i style="background:${colourOf.get(key(g))}"></i>${labelOf.get(key(g))}</span>`).join("");
   const el = document.createElement("div");
   el.innerHTML = `<div class="gen-legend">${legend}</div>`;
-  el.append(ebPlot(Plot, {
+  el.append(Plot.plot({
     width: W, height: 420, marginLeft: 50, marginRight: 20, style: plotStyle,
     x: {label: "Reach (mm) →", grid: true, nice: true},
     y: {label: "↑ Stack (mm)", grid: true, nice: true},
     marks: [
-      Plot.ruleY([580], {stroke: "#5A544A", strokeDasharray: "4,3"}),
-      Plot.text([580], {y: d => d, frameAnchor: "left", text: () => "580 mm stack: the same rider", dx: 6, dy: -8, textAnchor: "start", fontSize: 10.5, fill: "#5A544A"}),
+      Plot.ruleY([580], {stroke: "#5b7083", strokeDasharray: "4,3"}),
+      Plot.text([580], {y: d => d, frameAnchor: "left", text: () => "580 mm stack: the same rider", dx: 6, dy: -8, textAnchor: "start", fontSize: 10.5, fill: "#5b7083"}),
       Plot.line(sizes, {x: "reach", y: "stack", z: key, sort: "stack", stroke: d => colourOf.get(key(d)), strokeWidth: 2.5}),
       Plot.dot(sizes, {x: "reach", y: "stack", fill: d => colourOf.get(key(d)), r: 4.5, stroke: "#fff", strokeWidth: 1}),
       Plot.dot(gens, {x: "reach", y: () => 580, r: 6, fill: "#fff", stroke: d => colourOf.get(key(d)), strokeWidth: 2.5}),
@@ -431,15 +425,15 @@ viewof trendMeasure = Inputs.radio(new Map([["Head angle", "head_tube_angle"], [
   }).sort((a, b) => (a.last[trendMeasure] - a.first[trendMeasure]) - (b.last[trendMeasure] - b.first[trendMeasure]));
   const middles = byLine.flatMap(b => b.middle.map(m => ({...m})));
   const fmt = v => `${v.toFixed(dp)}${unit}`;
-  return ebPlot(Plot, {
+  return Plot.plot({
     width: Math.min(width, 1000), height: 34 * byLine.length + 60, marginLeft: width < 520 ? 118 : 200, style: plotStyle,
     x: {label: `${{head_tube_angle: "Head angle", wheelbase: "Wheelbase", reach: "Reach", bb_drop: "BB drop", chainstay: "Chainstay", trail: "Trail (700 × 45)"}[trendMeasure]} at 580 mm stack (${unit.trim()}) →`, grid: true, nice: true},
     y: {label: null, domain: byLine.map(d => d.lineage), tickFormat: l => width < 520 ? l.replace(/^(Norco|Trek|Specialized|Canyon|Cannondale|Giant) /, "") : l},
     marks: [
-      Plot.link(byLine, {x1: d => d.first[trendMeasure], x2: d => d.last[trendMeasure], y1: "lineage", y2: "lineage", stroke: "#DCD4C4", strokeWidth: 2, markerEnd: "arrow"}),
-      Plot.dot(middles, {x: trendMeasure, y: "lineage", r: 4, fill: "#526340"}),
-      Plot.dot(byLine, {x: d => d.first[trendMeasure], y: "lineage", r: 5.5, fill: "#B7C48F"}),
-      Plot.dot(byLine, {x: d => d.last[trendMeasure], y: "lineage", r: 5.5, fill: "#111111"}),
+      Plot.link(byLine, {x1: d => d.first[trendMeasure], x2: d => d.last[trendMeasure], y1: "lineage", y2: "lineage", stroke: "#c9d6e0", strokeWidth: 2, markerEnd: "arrow"}),
+      Plot.dot(middles, {x: trendMeasure, y: "lineage", r: 4, fill: "#7a5c43"}),
+      Plot.dot(byLine, {x: d => d.first[trendMeasure], y: "lineage", r: 5.5, fill: "#c19a6b"}),
+      Plot.dot(byLine, {x: d => d.last[trendMeasure], y: "lineage", r: 5.5, fill: "#0b2233"}),
       Plot.tip(byLine.flatMap(b => [b.first, ...b.middle, b.last]), Plot.pointer({x: trendMeasure, y: "lineage", maxRadius: 12, lineWidth: 40,
         title: d => `${genLabel(d)}\n${fmt(d[trendMeasure])}`}))
     ]

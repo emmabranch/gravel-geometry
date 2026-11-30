@@ -1,6 +1,6 @@
-# Gravel geometry explorer: published geometry for 24 current gravel bikes, compared and drawn to scale
+# Gravel geometry explorer: published geometry for 25 current gravel bikes, compared and drawn to scale
 
-An interactive site for comparing gravel bike geometry. Every size of 24 current gravel bikes, typed in from the manufacturers' own charts, checked against itself, and turned into a stack and reach explorer, side-by-side comparisons drawn to scale, a rider overlay, a geometry builder, a handling explainer, and five small studies that borrow methods from epidemiology.
+An interactive site for comparing gravel bike geometry. Every size of 25 current gravel bikes, typed in from the manufacturers' own charts, checked against itself, and turned into a stack and reach explorer, side-by-side comparisons drawn to scale, a rider overlay, a geometry builder, a handling explainer, a modern vs traditional geometry study, and five small studies that borrow methods from epidemiology.
 
 **Live site:** [emmabranch.github.io/gravel-geometry](https://emmabranch.github.io/gravel-geometry/) | **Code:** this repository | **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
 
@@ -8,15 +8,16 @@ An interactive site for comparing gravel bike geometry. Every size of 24 current
 
 ## What it does
 
-- Collects published geometry for **24 bikes from 19 brands**, every size, typed in by hand from each manufacturer's chart, with the source page and access date for every bike and the chart text kept in `data/chart-captures/`, plus each build's stock stem, cranks, and seatpost from its spec page.
+- Collects published geometry for **25 bikes from 20 brands**, every size, typed in by hand from each manufacturer's chart, with the source page and access date for every bike and the chart text kept in `data/chart-captures/`, plus each build's stock stem, cranks, and seatpost from its spec page.
 - **Checks the typing** by recalculating top tube, wheelbase, front centre, and trail from the other numbers on each chart, and flags anything that does not add up.
 - **Calculates** trail, mechanical trail, wheel flop, stack-to-reach ratio, front centre, and toe clearance, and **estimates fork offset** where a brand does not publish it (within 2 mm of the published value for 115 of 118 sizes where it is published).
 - **Explore:** a stack and reach scatter plot of every size, with filters for category, brand, tyre clearance, and size, and a downloadable table.
-- **Compare:** two or three bikes side by side, with each measure placed among all 135 sizes, a plain-language summary of what differs and of each bike on its own, and the frames drawn to scale over each other.
+- **Compare:** two or three bikes side by side, with each measure placed among all 141 sizes, a plain-language summary of what differs and of each bike on its own, and the frames drawn to scale over each other.
 - **Rider:** a stick-figure rider, built from published body proportions and StatCan height data, drawn on every size of a bike with its stock stem, cranks, and seatpost (or your own), with fit numbers for every size (saddle height and setback, bar stack and reach, BB to bar, and saddle to bar) and flags for sizes that look too small or too large. The flags are calibrated against manufacturers' own size charts (86% of too-small and 82% of too-large sizes caught in a leave-one-bike-out check).
 - **Fit matcher:** type in where your saddle and handlebar sit now, and see which size of every bike puts you in the same place, with the stem, spacers, and seatpost it would take.
 - **Design:** set your own geometry, or start from any bike, and see it drawn with a rider, checked for problems, and matched to the three closest production bikes.
 - **Handling:** interactive diagrams of trail, wheelbase, and bottom bracket drop, and what each does to how a bike rides.
+- **Modern vs traditional:** eight bikes compared at the handlebar rather than the frame, with saddle to BB, BB to bar, and saddle to bar for a rider at the middle of each size's height range, how consistent each range is from size to size, and the share of the rider's weight on the front wheel on the flat and on 10% and 20% climbs and descents (body segment masses from Dempster, via Winter).
 - **Epi studies:** measurement agreement (Bland–Altman), growth-chart centiles of stack for reach, whether smaller riders get the same bike, labels against geometry clusters (Cohen's kappa), and geometry over time from archived manufacturer charts.
 - **Sharing and export:** every comparison, rider, and design has a shareable link, and drawings save as images or print to PDF.
 - Runs entirely in the browser (Quarto with Observable JS), so it needs no server and is hosted on GitHub Pages.

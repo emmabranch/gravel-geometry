@@ -1,0 +1,19 @@
+SOURCE: https://www.merida-bikes.com/en/bike/6587/silex-7000 (geometry table and specifications), read 2026-11-30
+Frame Size | XXS | XS | S | M | L | XL
+Tyre Sizes | 28" (all)
+ST seat tube [mm] | 410 | 440 | 470 | 500 | 530 | 560
+TT top tube [mm] | 530 | 550 | 565 | 580 | 600 | 620
+CS chain stay length [mm] | 430 (all)
+HTA head tube angle [deg] | 69.5 (all)
+STA seat tube angle [deg] | 74.5 (all)
+BD bottom bracket drop [mm] | 75 (all)
+HT head tube [mm] | 110 | 130 | 150 | 170 | 190 | 210
+FL fork length [mm] | 415 (all)
+R reach [mm] | 378 | 392 | 402 | 412 | 426 | 441
+S stack [mm] | 549 | 570 | 588 | 607 | 626 | 645
+WB wheel base [mm] | 1031 | 1048 | 1065 | 1082 | 1104 | 1126
+SH stand over height [mm] | 707 | 734 | 771 | 798 | 825 | 852
+Fork offset: not published.
+Specifications (Silex 7000): stem MERIDA TEAM CC III, -6 degree stem angle, 80mm all sizes; seat post MERIDA TEAM SL II 27.2mm, 0mm setback; crank Shimano GRX820 170mm XXS/XS/S/M, 172.5mm L/XL; handlebar 400mm (XXS-XS-S), 420mm (M), 440mm (L/XL); tyres 700x45C.
+Tyre clearance (page text): "boosted tyre clearance of up to 700x45 mm or even 42 mm with fenders".
+Sizing: Merida publishes no height chart; its SmartFit calculator asks for body measurements instead.

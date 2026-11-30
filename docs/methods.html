@@ -72,7 +72,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./images/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -85,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-58d9941200d9da5f9dbfeb16ce383792.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b53354f3abefb4f2b4d1cd1f384184b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-58d9941200d9da5f9dbfeb16ce383792.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1a19f57d006699c28da41561ae3c61de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-814ee764573bdcc292eaedb461838bc6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1a19f57d006699c28da41561ae3c61de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -154,13 +153,9 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./images/motif.svg" alt="" class="navbar-logo light-content">
-    <img src="./images/motif.svg" alt="" class="navbar-logo dark-content">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Gravel geometry explorer</span>
     </a>
@@ -197,6 +192,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="./handling.html"> 
 <span class="menu-text">Handling</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./modern.html"> 
+<span class="menu-text">Modern vs traditional</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./epi.html"> 
@@ -255,9 +254,9 @@ window.Quarto = {
 
 <section id="where-the-numbers-come-from" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="where-the-numbers-come-from">Where the numbers come from</h2>
-<p>Every number was typed in by hand from the manufacturer’s own published geometry chart, read in a web browser on 21 November 2026. Nothing was scraped, and nothing comes from third-party geometry databases. The text of each chart, as read, is kept in the repository (<code>data/chart-captures/</code>), so any number can be traced back.</p>
+<p>Every number was typed in by hand from the manufacturer’s own published geometry chart, read in a web browser on 21 November 2026 (30 November for the Merida Silex, added later). Nothing was scraped, and nothing comes from third-party geometry databases. The text of each chart, as read, is kept in the repository (<code>data/chart-captures/</code>), so any number can be traced back.</p>
 <ul>
-<li><strong>24 bikes from 19 brands</strong>, chosen to cover current race, all-round, and adventure gravel bikes, including Canadian brands (Norco and Devinci).</li>
+<li><strong>25 bikes from 20 brands</strong>, chosen to cover current race, all-round, and adventure gravel bikes, including Canadian brands (Norco and Devinci).</li>
 <li><strong>Every published size.</strong> Where a bike has adjustable geometry (Giant and Liv flip chips, the Cervélo Trail Mixer fork insert), each setting has its own rows.</li>
 <li><strong>Units:</strong> charts in centimetres (Trek and Cannondale) were converted to millimetres. Cannondale publishes its chart as an image, which was read by eye.</li>
 <li><strong>Left out:</strong> the Rocky Mountain Solo (not listed on the Canadian site when checked), Kona, Ridley, and Niner (gravel pages would not load), and the Surly Grappler (closer to a mountain bike).</li>
@@ -440,7 +439,7 @@ window.Quarto = {
 </section>
 <section id="flagging-sizes-that-look-too-small-or-too-large" class="level3">
 <h3 class="anchored" data-anchor-id="flagging-sizes-that-look-too-small-or-too-large">Flagging sizes that look too small or too large</h3>
-<p>The flags were calibrated against the rider height ranges that six manufacturers publish for 48 sizes of 9 bikes, listed in <code>data/manufacturer_size_ranges.csv</code> (Trek Checkpoint SL; Canyon Grail CF and Grizl CF; Devinci Hatchet Pro and Hatchet Vista; Salsa Cutthroat C and Flyway C; Lauf Seigla Rigid; BMC URS). For heights from 145 to 205 cm, each size was labelled “recommended” (inside the range), “too small” (at least 6 cm taller than the range), or “too large” (at least 6 cm shorter). The final rule:</p>
+<p>The flags were calibrated against the rider height ranges that six manufacturers publish for 48 sizes of 9 bikes, listed in <code>data/manufacturer_size_ranges.csv</code> (Trek Checkpoint SL; Canyon Grail CF and Grizl CF; Devinci Hatchet Pro and Hatchet Vista; Salsa Cutthroat C and Flyway C; Lauf Seigla Rigid; BMC URS). The file now also holds the ranges for the Norco Search, Santa Cruz Stigmata, Specialized Diverge, and Cervélo Áspero, added later for the Modern vs traditional study; they were not used in the calibration. For heights from 145 to 205 cm, each size was labelled “recommended” (inside the range), “too small” (at least 6 cm taller than the range), or “too large” (at least 6 cm shorter). The final rule:</p>
 <ul>
 <li><strong>Too small:</strong> hoods more than 3.8% of height below the saddle.</li>
 <li><strong>Too large:</strong> hoods more than 5.5% of height above the saddle, saddle to hoods more than 51% of height, exposed seatpost under 7% of height, or published standover more than 20 mm above inseam plus 25 mm of shoe.</li>
@@ -448,14 +447,24 @@ window.Quarto = {
 <p>Re-fitting the thresholds with each bike left out and testing on that bike, the rule flagged 7.4% of recommended sizes, caught 86% of too-small and 82% of too-large sizes, and never flagged in the wrong direction. Torso and shoulder angles were tried and dropped: they change little between sizes because the arms and torso adapt.</p>
 <p>The calibration used the standard stem and cranks for each height and an inline seatpost. After stock parts were added, the same check was rerun with each size’s own parts: the verdict changed for 3.8% of size and height combinations, the share of recommended sizes flagged rose by 0.9 percentage points, the share of too-small sizes caught rose by 4 points, and too-large sizes caught didn’t change. The thresholds were left as they were.</p>
 </section>
+<section id="weight-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="weight-distribution">Weight distribution</h3>
+<p>Used on the <a href="./modern.html">Modern vs traditional</a> page.</p>
+<ul>
+<li><strong>Centre of gravity.</strong> Each body segment’s share of body weight, and where its centre of mass sits along the segment, come from Dempster’s measurements as tabulated in Winter (2009, Table 4.1): head and neck 8.1%, trunk 49.7%, and for each arm and leg, upper arm 2.8%, forearm 1.6%, hand 0.6%, thigh 10.0%, shank 4.65%, and foot 1.45%. These are placed on the rider model’s joints with both hands on the hoods. The legs are averaged over 12 crank positions, with the two legs half a turn apart. The head and neck mass sits at the head point, the hand mass at the hoods, and each foot’s mass halfway from ankle to pedal.</li>
+<li><strong>Weight on each wheel.</strong> Taking moments about the rear tyre’s contact patch, at steady speed and with the rider not moving on the bike, the front wheel’s share is (COG distance ahead of the rear patch + COG height above the ground × slope) ÷ wheelbase. The slope is a fraction (0.1 for 10%), positive going downhill. The contact patches are taken directly below the axles. The bike’s own weight is left out.</li>
+<li><strong>Braking margin.</strong> The COG’s distance behind the front contact patch divided by its height is the deceleration (in g) at which the rear wheel would lift on flat ground, ignoring tyre grip.</li>
+<li><strong>Riders.</strong> One per size, at the middle of the maker’s recommended height range (<code>data/study_riders.csv</code>). Merida publishes no height chart for the Silex, so its ranges are where this site’s size check rates each size as a fit, with stock parts. Canyon’s smallest and largest sizes are open-ended on its chart, so they’re given a 6 cm range like the sizes next to them. Norco’s ranges were read from the bar chart on its product page, which is labelled “2025 Search”.</li>
+</ul>
+</section>
 </section>
 <section id="the-design-page" class="level2">
 <h2 class="anchored" data-anchor-id="the-design-page">The Design page</h2>
 <p>The Design page turns any set of numbers into a full geometry using the same formulas as the rest of the site, so a custom design and a production bike are drawn and measured identically.</p>
 <ul>
-<li><strong>Head tube length</strong> isn’t an input: it follows from stack, BB drop, head angle, fork length, and fork offset. On modern frames the head tube wraps down past the top of the fork crown. Across the 10 bikes that publish both fork length and head tube length (excluding the Diverge, whose suspension sits in the head tube), it does so by a median of 14 mm (range 11 to 19). With that value, the formula reproduces published head tube lengths to within a few millimetres; for the Norco Search size 3 it gives exactly the published 135 mm.</li>
+<li><strong>Head tube length</strong> isn’t an input: it follows from stack, BB drop, head angle, fork length, and fork offset. On modern frames the head tube wraps down past the top of the fork crown. Across the 11 bikes that publish both fork length and head tube length (excluding the Diverge, whose suspension sits in the head tube), it does so by a median of 14 mm (range 11 to 19). With that value, the formula reproduces published head tube lengths to within a few millimetres; for the Norco Search size 3 it gives exactly the published 135 mm.</li>
 <li><strong>Fork length</strong>, where a chart doesn’t publish it, is worked back from stack and head tube length the same way, or set to 395 mm.</li>
-<li><strong>Closest production bikes</strong> are found on eight measures (stack, reach, head angle, seat angle, chainstay, BB drop, trail, and wheelbase). Each difference is divided by that measure’s standard deviation across the 135 production sizes, and the distance is the root mean square of those scaled differences.</li>
+<li><strong>Closest production bikes</strong> are found on eight measures (stack, reach, head angle, seat angle, chainstay, BB drop, trail, and wheelbase). Each difference is divided by that measure’s standard deviation across the 141 production sizes, and the distance is the root mean square of those scaled differences.</li>
 <li><strong>Checks</strong> flag combinations that can’t be built (negative trail, a head tube shorter than zero, a front tyre that overlaps the pedal circle) and ones that are unusual or risky compared with the production bikes here (trail under 45 or over 100 mm, chainstays under 405 mm, a bottom bracket under 260 mm off the ground, toe clearance under 70 mm, and angles well outside the production range).</li>
 </ul>
 </section>
@@ -463,9 +472,11 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
 <li>Drillis R, Contini R. <em>Body Segment Parameters.</em> Technical Report 1166-03. New York University School of Engineering and Science; 1966. Tabulated in Winter DA. <em>Biomechanics and Motor Control of Human Movement.</em> Wiley.</li>
+<li>Dempster WT. <em>Space Requirements of the Seated Operator.</em> WADC Technical Report 55-159. Wright-Patterson Air Force Base, Ohio; 1955. Segment parameters as tabulated in Winter (2009).</li>
 <li>Holliday W, Swart J. Anthropometrics, flexibility and training history as determinants for bicycle configuration. <em>Sports Medicine and Health Science.</em> 2021;3(2):93–100. <a href="https://doi.org/10.1016/j.smhs.2021.02.007">doi:10.1016/j.smhs.2021.02.007</a></li>
 <li>LeMond G, Gordis K. <em>Greg LeMond’s Complete Book of Bicycling.</em> Putnam; 1987.</li>
 <li>National Institute for Occupational Safety and Health. <em>Law Enforcement Anthropometry Measurements.</em> <a href="https://www.cdc.gov/niosh/data/datasets/rd-1081-2024-0/">Dataset RD-1081-2024-0</a>.</li>
+<li>Winter DA. <em>Biomechanics and Motor Control of Human Movement.</em> 4th edition. Wiley; 2009.</li>
 <li>Statistics Canada. <em>Canadian Health Measures Survey: Cycle 2 Data Tables, 2009 to 2011.</em> Catalogue no. 82-626-X. <a href="https://www150.statcan.gc.ca/n1/pub/82-626-x/2013001/t023-eng.htm">Table 22: Measured standing height, by age and sex</a>.</li>
 </ul>
 </section>

@@ -102,7 +102,7 @@ write_csv(zscores, here::here("data", "epi_zscores.csv"))
 # ---------------------------------------------------------------------------
 # Study 4: does the marketing match the data?
 # Describe each bike by size-independent features of its middle size, cluster
-# the 24 bikes into three groups from geometry alone (Ward's method on
+# the bikes into three groups from geometry alone (Ward's method on
 # standardised features), and measure agreement with the race / all-round /
 # adventure labels with Cohen's kappa. Clusters have no names, so each cluster
 # is given the label that maximises agreement (best of the 6 possible matchings).

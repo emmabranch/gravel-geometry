@@ -1,0 +1,50 @@
+bike_id,group,size_label,size_order,height_min_cm,height_max_cm,height_mid_cm,height_source,note
+norco_search_c,modern,1,1,154.9,165.1,160,manufacturer chart,
+norco_search_c,modern,2,2,162.6,172.7,167.6,manufacturer chart,
+norco_search_c,modern,3,3,170.2,180.3,175.3,manufacturer chart,
+norco_search_c,modern,4,4,177.8,188,182.9,manufacturer chart,
+norco_search_c,modern,5,5,185.4,195.6,190.5,manufacturer chart,
+santacruz_stigmata,modern,XS,1,152,160,156,manufacturer chart,
+santacruz_stigmata,modern,SM,2,160,167,163.5,manufacturer chart,
+santacruz_stigmata,modern,MD,3,167,175,171,manufacturer chart,
+santacruz_stigmata,modern,LG,4,175,182,178.5,manufacturer chart,
+santacruz_stigmata,modern,XL,5,182,188,185,manufacturer chart,
+santacruz_stigmata,modern,XXL,6,188,193,190.5,manufacturer chart,
+merida_silex,modern,XXS,1,144,172.5,158.3,site rider model (estimated),"maker publishes no height chart; range is where the site's size check rates this size as a fit, with stock parts"
+merida_silex,modern,XS,2,148.5,178,163.3,site rider model (estimated),"maker publishes no height chart; range is where the site's size check rates this size as a fit, with stock parts"
+merida_silex,modern,S,3,153,183,168,site rider model (estimated),"maker publishes no height chart; range is where the site's size check rates this size as a fit, with stock parts"
+merida_silex,modern,M,4,159,188,173.5,site rider model (estimated),"maker publishes no height chart; range is where the site's size check rates this size as a fit, with stock parts"
+merida_silex,modern,L,5,166,193,179.5,site rider model (estimated),"maker publishes no height chart; range is where the site's size check rates this size as a fit, with stock parts"
+merida_silex,modern,XL,6,175,198,186.5,site rider model (estimated),"maker publishes no height chart; range is where the site's size check rates this size as a fit, with stock parts"
+specialized_diverge_4,traditional,49,1,152,163,157.5,manufacturer chart,
+specialized_diverge_4,traditional,52,2,163,170,166.5,manufacturer chart,
+specialized_diverge_4,traditional,54,3,170,178,174,manufacturer chart,
+specialized_diverge_4,traditional,56,4,175,180,177.5,manufacturer chart,
+specialized_diverge_4,traditional,58,5,180,188,184,manufacturer chart,
+specialized_diverge_4,traditional,61,6,188,196,192,manufacturer chart,
+trek_checkpoint_sl,traditional,XS,1,143,158,150.5,manufacturer chart,
+trek_checkpoint_sl,traditional,S,2,158,164,161,manufacturer chart,
+trek_checkpoint_sl,traditional,M,3,164,177,170.5,manufacturer chart,
+trek_checkpoint_sl,traditional,ML,4,177,188,182.5,manufacturer chart,
+trek_checkpoint_sl,traditional,L,5,188,194,191,manufacturer chart,
+trek_checkpoint_sl,traditional,XL,6,194,203,198.5,manufacturer chart,
+canyon_grail_cf,traditional,2XS,1,160,166,163,manufacturer chart,"open-ended in the chart; lower end set 6 cm below the upper, like the neighbouring sizes"
+canyon_grail_cf,traditional,XS,2,166,172,169,manufacturer chart,
+canyon_grail_cf,traditional,S,3,172,178,175,manufacturer chart,
+canyon_grail_cf,traditional,M,4,178,184,181,manufacturer chart,
+canyon_grail_cf,traditional,L,5,184,190,187,manufacturer chart,
+canyon_grail_cf,traditional,XL,6,190,196,193,manufacturer chart,
+canyon_grail_cf,traditional,2XL,7,196,202,199,manufacturer chart,"open-ended in the chart; upper end set 6 cm above the lower, like the neighbouring sizes"
+canyon_grizl_cf,traditional,2XS,1,160,166,163,manufacturer chart,"open-ended in the chart; lower end set 6 cm below the upper, like the neighbouring sizes"
+canyon_grizl_cf,traditional,XS,2,166,172,169,manufacturer chart,
+canyon_grizl_cf,traditional,S,3,172,178,175,manufacturer chart,
+canyon_grizl_cf,traditional,M,4,178,184,181,manufacturer chart,
+canyon_grizl_cf,traditional,L,5,184,190,187,manufacturer chart,
+canyon_grizl_cf,traditional,XL,6,190,196,193,manufacturer chart,
+canyon_grizl_cf,traditional,2XL,7,196,202,199,manufacturer chart,"open-ended in the chart; upper end set 6 cm above the lower, like the neighbouring sizes"
+cervelo_aspero,traditional,48,1,149.9,160,154.9,manufacturer chart,
+cervelo_aspero,traditional,51,2,160,167,163.5,manufacturer chart,
+cervelo_aspero,traditional,54,3,167.6,175,171.3,manufacturer chart,
+cervelo_aspero,traditional,56,4,175.3,182,178.7,manufacturer chart,
+cervelo_aspero,traditional,58,5,182.9,193,187.9,manufacturer chart,
+cervelo_aspero,traditional,61,6,193,200,196.5,manufacturer chart,

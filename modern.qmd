@@ -1,0 +1,420 @@
+---
+title: "Modern vs traditional gravel geometry"
+description: "Does a long-reach, short-stem gravel bike really fit bigger? Eight bikes compared at the handlebar, not just the frame, with where the rider's weight ends up on every size."
+---
+
+Gravel bikes are moving towards what mountain bikes did ten years ago: a longer frame with a short stem, rather than a short frame with a long stem. Bikes built that way often get described as "fitting big", because the usual comparison is frame reach alone. But nobody rides a frame without a stem. This study compares eight bikes the way you actually sit on them, and looks at where the rider's weight ends up on every size.
+
+::: {.study-nav}
+[1. Does it fit bigger?](#fit-bigger) [2. Saddle, BB, and bar](#triangle) [3. The same bike in every size?](#consistency) [4. Where the weight goes](#weight) [5. Why it feels calmer](#why) [How it was worked out](#how)
+:::
+
+**The two groups.** These labels are this study's, not the brands'. They describe how each range is built across its sizes.
+
+- **Modern:** Norco Search, Santa Cruz Stigmata, and Merida Silex. Longer reach, the same short stem (70 or 80 mm) on every size, and an inline seatpost.
+- **Traditional:** Specialized Diverge, Trek Checkpoint, Canyon Grail, Canyon Grizl, and Cervélo Áspero. Shorter reach, with longer stems, at least on the bigger sizes.
+
+```{ojs}
+//| output: false
+import {riderOnBike, partsFor, centreOfMass, frontShare, TERRAIN} from "./js/rider.js"
+import {bikePoints} from "./js/geometry.js"
+import {bikeRiderMarkup, sharedViewBox, fitDiagramSVG} from "./js/draw.js"
+import {fromUrl, shareButton} from "./js/share.js"
+
+raw = FileAttachment("data/gravel_geometry_derived.csv").csv({typed: true})
+studyRiders = (await FileAttachment("data/study_riders.csv").csv({typed: true})).map(d => ({...d, size_label: String(d.size_label)}))
+
+shortName = ({
+  norco_search_c: "Norco Search", santacruz_stigmata: "Santa Cruz Stigmata", merida_silex: "Merida Silex",
+  specialized_diverge_4: "Specialized Diverge", trek_checkpoint_sl: "Trek Checkpoint", canyon_grail_cf: "Canyon Grail",
+  canyon_grizl_cf: "Canyon Grizl", cervelo_aspero: "Cervélo Áspero"
+})
+studyIds = Object.keys(shortName)
+bikeNames = studyIds.map(id => shortName[id])
+groupOf = Object.fromEntries(studyRiders.map(d => [d.bike_id, d.group]))
+groupColour = ({modern: "#2563a8", traditional: "#d2691e"})
+plotStyle = ({fontFamily: "Inter, sans-serif", fontSize: "12px", color: "#1f2a33"})
+
+frames = raw
+  .filter(d => (d.is_default_config === true || d.is_default_config === "TRUE") && shortName[d.bike_id])
+  .map(d => ({...d, size_label: String(d.size_label)}))
+frameOf = (id, size) => frames.find(d => d.bike_id === id && d.size_label === size)
+
+// Everything the study needs for one rider on one size
+analyse = (g, heightMm) => {
+  const {settings, assumed} = partsFor(g, heightMm);
+  const r = riderOnBike(g, {height: heightMm}, settings);
+  const cog = centreOfMass(r);
+  const bp = bikePoints(g);
+  const flat = frontShare(cog, bp, 0);
+  const share = Object.fromEntries(TERRAIN.map(t => [t.key, 100 * frontShare(cog, bp, t.grade).front]));
+  return {
+    g, r, cog, bp, settings, assumed,
+    frameReach: g.reach, stem: settings.stemLength, barReach: r.fit.barReach, barStack: r.fit.barStack,
+    bbToClamp: r.fit.bbToClamp, bbToBar: r.fit.bbToBar, saddleToBar: r.fit.saddleToBar, setback: r.fit.setback,
+    toRear: flat.toRear, toFront: flat.toFront, cogHeight: flat.height, wheelbase: flat.wheelbase,
+    brake: flat.toFront / flat.height,
+    frontCentre: bp.frontAxle.x, rearCentre: -bp.rearAxle.x, fcrc: bp.frontAxle.x / -bp.rearAxle.x,
+    ...share
+  };
+}
+
+// One rider per size, at the middle of the maker's height range
+points = studyRiders.map(s => ({
+  bike: shortName[s.bike_id], group: s.group, bike_id: s.bike_id, size_label: s.size_label,
+  height: s.height_mid_cm, estimated: s.height_source !== "manufacturer chart",
+  ...analyse(frameOf(s.bike_id, s.size_label), s.height_mid_cm * 10)
+}))
+
+// The size a maker recommends for a height: a size whose range includes it
+// (the nearest middle if two do), otherwise the size with the nearest middle
+sizeFor = (id, h) => {
+  const all = studyRiders.filter(d => d.bike_id === id);
+  const inside = all.filter(d => h >= d.height_min_cm && h <= d.height_max_cm);
+  const pool = inside.length ? inside : all;
+  const best = pool.reduce((a, b) => Math.abs(b.height_mid_cm - h) < Math.abs(a.height_mid_cm - h) ? b : a);
+  return {...best, outside: !inside.length};
+}
+
+mean = a => a.reduce((s, x) => s + x, 0) / a.length
+range = a => [Math.min(...a), Math.max(...a)]
+mm = x => `${Math.round(x)} mm`
+// Insert a string of HTML or SVG as an element
+asHTML = s => { const t = document.createElement("template"); t.innerHTML = s.trim(); const el = t.content.firstElementChild; el.remove(); return el; }
+signed = x => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x))}`
+```
+
+::: {.gg-card .study-controls}
+```{ojs}
+viewof riderH = Inputs.range([152, 198], {step: 1, value: fromUrl("h", 175, {min: 152, max: 198}), label: "Rider height (cm)"})
+viewof bikeA = Inputs.select(bikeNames, {value: fromUrl("a", "Norco Search", {options: bikeNames}), label: "Bike A"})
+viewof bikeB = Inputs.select(bikeNames, {value: fromUrl("b", "Specialized Diverge", {options: bikeNames}), label: "Bike B"})
+shareButton({h: riderH, a: bikeA, b: bikeB}, "Share this view")
+```
+:::
+
+```{ojs}
+//| output: false
+// The bikes at the chosen height
+atHeight = studyIds.map(id => {
+  const s = sizeFor(id, riderH);
+  return {bike: shortName[id], bike_id: id, group: groupOf[id], size_label: s.size_label, outside: s.outside,
+    estimated: s.height_source !== "manufacturer chart", ...analyse(frameOf(id, s.size_label), riderH * 10)};
+})
+pair = [bikeA, bikeB].map((name, i) => ({...atHeight.find(d => d.bike === name), colour: i === 0 ? "#2563a8" : "#d2691e", slot: i === 0 ? "A" : "B"}))
+
+// Line chart against rider height: every bike faint, bikes A and B bold
+legend = () => html`<div class="gg-legend">
+  <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="${groupColour.modern}" stroke-width="3"/></svg>Modern</span>
+  <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="${groupColour.traditional}" stroke-width="3"/></svg>Traditional</span>
+  <span>Bold lines: ${bikeA} and ${bikeB}. Hover a dot for the bike and size.</span></div>`
+byHeight = (key, {label, unit = "mm", w = 440, h = 290, domain, fmt = x => x.toFixed(0)} = {}) => {
+  const bold = points.filter(d => d.bike === bikeA || d.bike === bikeB);
+  const ends = [bikeA, bikeB].map(n => bold.filter(d => d.bike === n).at(-1)).filter(Boolean)
+    .sort((a, b) => b[key] - a[key]).map((d, i, a) => ({...d, _dy: a.length > 1 ? (i === 0 ? -8 : 9) : 0}));
+  return Plot.plot({
+    width: w, height: h, marginLeft: 48, marginRight: 110, marginBottom: 36, style: plotStyle,
+    x: {label: "Rider height (cm) →", domain: [148, 202], grid: true},
+    y: {label: `↑ ${label}${unit ? ` (${unit})` : ""}`, grid: true, domain, nice: !domain},
+    color: {domain: ["modern", "traditional"], range: [groupColour.modern, groupColour.traditional]},
+    marks: [
+      Plot.line(points, {x: "height", y: key, z: "bike", stroke: "group", strokeWidth: 1.2, strokeOpacity: 0.35}),
+      Plot.line(bold, {x: "height", y: key, z: "bike", stroke: "group", strokeWidth: 3}),
+      Plot.dot(points, {x: "height", y: key, fill: "group", r: 3, stroke: "#fff", strokeWidth: 0.8}),
+      Plot.text(ends.filter(d => d._dy <= 0), {x: "height", y: key, text: "bike", dx: 8, dy: -8 * (ends.length > 1), textAnchor: "start", fontWeight: 600, fill: "#1f2a33"}),
+      Plot.text(ends.filter(d => d._dy > 0), {x: "height", y: key, text: "bike", dx: 8, dy: 9, textAnchor: "start", fontWeight: 600, fill: "#1f2a33"}),
+      Plot.tip(points, Plot.pointer({x: "height", y: key, maxRadius: 25,
+        title: d => `${d.bike}, size ${d.size_label}\nRider ${d.height} cm${d.estimated ? " (estimated range)" : ""}\n${label}: ${fmt(d[key])}${unit ? " " + unit : ""}`}))
+    ]
+  });
+}
+panelPair = (a, b) => html`<div class="mvt-panels">${a}${b}</div>`
+```
+
+## 1. Does the Search fit bigger? {#fit-bigger}
+
+On paper, the Norco Search has one of the longest frames here. The left chart is the comparison most reviews make: frame reach for every size, placed at the middle of each maker's height range. The right chart adds the stem each bike is sold with, and measures to the handlebar instead.
+
+::: {.column-page}
+```{ojs}
+legend()
+```
+```{ojs}
+{
+  const all = [...points.map(d => d.frameReach), ...points.map(d => d.barReach)];
+  const dom = [Math.floor(Math.min(...all) / 10) * 10, Math.ceil(Math.max(...all) / 10) * 10];
+  return panelPair(
+    html`<figure><figcaption><strong>Frame reach</strong>: the frame alone</figcaption>${byHeight("frameReach", {label: "Frame reach", domain: dom})}</figure>`,
+    html`<figure><figcaption><strong>Bar reach</strong>: frame plus the stem it's sold with</figcaption>${byHeight("barReach", {label: "Bar reach", domain: dom})}</figure>`
+  );
+}
+```
+:::
+
+```{ojs}
+{
+  const trad = atHeight.filter(d => d.group === "traditional");
+  const s = atHeight.find(d => d.bike_id === "norco_search_c");
+  const frameGap = s.frameReach - mean(trad.map(d => d.frameReach));
+  const barGap = s.barReach - mean(trad.map(d => d.barReach));
+  const longer = trad.filter(d => d.barReach >= s.barReach).map(d => d.bike);
+  // across all the study's heights
+  const hs = d3.range(155, 196, 1);
+  const gaps = hs.map(h => {
+    const at = id => { const z = sizeFor(id, h); return analyse(frameOf(id, z.size_label), h * 10); };
+    const S = at("norco_search_c"), T = studyIds.filter(id => groupOf[id] === "traditional").map(at);
+    return {frame: S.frameReach - mean(T.map(d => d.frameReach)), bar: S.barReach - mean(T.map(d => d.barReach))};
+  });
+  return md`**What it shows.** For a **${riderH} cm** rider, the Search's frame reach is **${mm(frameGap)} longer** than the average of the five traditional bikes. Add the stems they're sold with and the gap at the handlebar ${Math.abs(barGap) < frameGap / 2 ? "shrinks" : "narrows"} to **${barGap >= 0 ? mm(barGap) : `${mm(-barGap)} the other way`}**${longer.length ? `, and the ${longer.join(" and the ")} ${longer.length > 1 ? "put" : "puts"} the bar at least as far forward` : ""}.
+
+- **Across riders from 155 to 195 cm,** the Search's frame is on average ${mm(mean(gaps.map(d => d.frame)))} longer than the traditional bikes', but its bar is only ${mm(mean(gaps.map(d => d.bar)))} further forward.
+- **Why the gap closes:** the Search comes with a ${mm(s.stem)} stem on every size, while the traditional bikes use ${range(trad.map(d => d.stem)).map(x => Math.round(x)).join(" to ")} mm stems at this height, and longer ones on bigger sizes.
+- **So the Search doesn't fit much bigger;** it puts more of the same length into the frame and less into the stem. Saddle-to-bar distance, the number a fitter would compare, is ${mm(s.saddleToBar)} on the Search against ${range(trad.map(d => d.saddleToBar)).map(x => Math.round(x)).join(" to ")} mm on the traditional bikes for this rider.`;
+}
+```
+
+::: {.results-table .column-page-inset}
+```{ojs}
+{
+  const s = atHeight.find(d => d.bike_id === "norco_search_c");
+  const rows = atHeight.map(d => `<tr><th scope="row"><span class="mvt-dot" style="background:${groupColour[d.group]}"></span>${d.bike}</th>
+    <td>${d.size_label}${d.outside ? " *" : ""}${d.estimated ? " †" : ""}</td>
+    <td class="num">${Math.round(d.frameReach)}</td><td class="num">${d.bike_id === s.bike_id ? "" : signed(d.frameReach - s.frameReach)}</td>
+    <td class="num">${Math.round(d.stem)}${d.assumed.includes("stem length") ? " ‡" : ""}</td>
+    <td class="num">${Math.round(d.barReach)}</td><td class="num">${d.bike_id === s.bike_id ? "" : signed(d.barReach - s.barReach)}</td>
+    <td class="num">${Math.round(d.saddleToBar)}</td></tr>`).join("");
+  return asHTML(`<div class="compare-scroll"><table class="compare-table">
+    <thead><tr><th>Bike</th><th>Size for ${riderH} cm</th><th class="num">Frame reach</th><th class="num">vs Search</th><th class="num">Stock stem</th><th class="num">Bar reach</th><th class="num">vs Search</th><th class="num">Saddle to bar</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`);
+}
+```
+:::
+
+::: {.data-note}
+All in mm. The size is the one the maker recommends for this height. \* Outside every size's recommended range, so the nearest size is shown. † Merida publishes no height chart, so its ranges are where this site's size check rates each size as a fit. ‡ Stem length not published; the site's standard choice for this height.
+:::
+
+## 2. Saddle, BB, and bar {#triangle}
+
+A frame engineer would describe a fit with three straight lines: from the bottom bracket (BB) to the saddle, from the BB to the bar, and from the saddle to the bar. Here the saddle point is the seatpost clamp and the bar point is the centre of the stem's bar clamp. These are the numbers that decide whether two bikes will feel the same, whatever the frame measurements say.
+
+```{ojs}
+{
+  const tiles = pair.map(p => fitDiagramSVG(p.g, p.r, {colour: p.colour, label: `Fit measurements on ${p.bike} size ${p.size_label}`}).replaceAll('font-size="34"', 'font-size="52"'));
+  // same scale for both: use the union of the two viewBoxes
+  const boxes = tiles.map(t => t.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number));
+  const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1]));
+  const x1 = Math.max(...boxes.map(b => b[0] + b[2])), y1 = Math.max(...boxes.map(b => b[1] + b[3]));
+  const vb = `${x0} ${y0} ${x1 - x0} ${y1 - y0}`;
+  return html`<div class="mvt-panels">${pair.map((p, i) => html`<figure class="mvt-drawing">
+    <figcaption><span class="slot-dot" style="background:${p.colour}">${p.slot}</span> ${p.bike}, size ${p.size_label}, ${riderH} cm rider</figcaption>
+    ${asHTML(tiles[i].replace(/viewBox="[^"]+"/, `viewBox="${vb}"`))}</figure>`)}</div>`;
+}
+```
+
+::: {.column-page}
+```{ojs}
+legend()
+```
+```{ojs}
+html`<div class="mvt-panels mvt-three">
+  <figure><figcaption><strong>BB to saddle clamp</strong></figcaption>${byHeight("bbToClamp", {label: "BB to clamp", w: 330})}</figure>
+  <figure><figcaption><strong>BB to bar</strong></figcaption>${byHeight("bbToBar", {label: "BB to bar", w: 330})}</figure>
+  <figure><figcaption><strong>Saddle clamp to bar</strong></figcaption>${byHeight("saddleToBar", {label: "Saddle to bar", w: 330})}</figure>
+</div>`
+```
+:::
+
+```{ojs}
+{
+  const spread = k => { const [a, b] = range(atHeight.map(d => d[k])); return b - a; };
+  const by = k => [...atHeight].sort((a, b) => a[k] - b[k]);
+  const [A, B] = pair;
+  return md`**What it shows.** For a **${riderH} cm** rider on the size each maker recommends:
+
+- **BB to saddle clamp is ${spread("bbToClamp") < 2 ? `the same on every bike (${mm(atHeight[0].bbToClamp)})` : `within ${mm(spread("bbToClamp"))} on every bike`},** because saddle height is set by the rider's legs, not the frame. It only changes between riders, as the left chart shows.
+- **Saddle to bar** spans ${mm(spread("saddleToBar"))} across all eight bikes, from the ${by("saddleToBar")[0].bike} (${mm(by("saddleToBar")[0].saddleToBar)}) to the ${by("saddleToBar").at(-1).bike} (${mm(by("saddleToBar").at(-1).saddleToBar)}). Frame reach spans ${mm(spread("frameReach"))}.
+- **BB to bar** spans ${mm(spread("bbToBar"))}. It adds bar height as well as reach, so it separates bikes with tall fronts from low ones.
+- **${A.bike} vs ${B.bike}:** saddle to bar ${mm(A.saddleToBar)} vs ${mm(B.saddleToBar)} (${signed(A.saddleToBar - B.saddleToBar)} mm), BB to bar ${mm(A.bbToBar)} vs ${mm(B.bbToBar)} (${signed(A.bbToBar - B.bbToBar)} mm).`;
+}
+```
+
+## 3. The same bike in every size? {#consistency}
+
+Mountain bikes moved towards the same head angle, the same short stem, and the same BB drop on every size, so steering and balance feel alike whether the rider is 160 or 190 cm tall. Norco also changes the rear-centre (how far the rear axle sits behind the BB) with frame size.
+
+The aim isn't to keep the front-centre to rear-centre ratio the same; that ratio changes a lot from size to size. It's to keep the rider's centre of gravity (COG) the same distance ahead of the rear tyre's contact patch, so their weight sits in the same place over the rear wheel on every size. The table and charts check both ideas.
+
+::: {.column-page}
+```{ojs}
+legend()
+```
+```{ojs}
+panelPair(
+  html`<figure><figcaption><strong>Front-centre ÷ rear-centre</strong>: the ratio usually quoted</figcaption>${byHeight("fcrc", {label: "FC ÷ RC", unit: "", fmt: x => x.toFixed(2)})}</figure>`,
+  html`<figure><figcaption><strong>Rider's COG ahead of the rear contact patch</strong></figcaption>${byHeight("toRear", {label: "COG to rear patch"})}</figure>`
+)
+```
+:::
+
+::: {.results-table .column-page-inset}
+```{ojs}
+{
+  const cell = (vals, {tol = 1, dp = 0} = {}) => {
+    const [a, b] = range(vals);
+    const f = x => x.toFixed(dp);
+    return b - a <= tol ? `<td class="num same">${f(a)}</td>` : `<td class="num">${f(a)} to ${f(b)}</td>`;
+  };
+  const rows = studyIds.map(id => {
+    const d = points.filter(p => p.bike_id === id);
+    const g = frames.filter(f => f.bike_id === id);
+    return `<tr><th scope="row"><span class="mvt-dot" style="background:${groupColour[groupOf[id]]}"></span>${shortName[id]}</th>
+      ${cell(d.map(p => p.stem))}${cell(g.map(f => f.bb_drop))}${cell(g.map(f => f.chainstay))}${cell(g.map(f => f.head_tube_angle), {tol: 0.05, dp: 1})}${cell(g.map(f => f.trail_calc), {tol: 2})}
+      ${cell(d.map(p => p.fcrc), {tol: 0.02, dp: 2})}${cell(d.map(p => p.toRear), {tol: 3})}${cell(d.map(p => p.flat), {tol: 1})}</tr>`;
+  }).join("");
+  return asHTML(`<div class="compare-scroll"><table class="compare-table">
+    <thead><tr><th>Bike</th><th class="num">Stem</th><th class="num">BB drop</th><th class="num">Chainstay</th><th class="num">Head angle</th><th class="num">Trail</th><th class="num">FC ÷ RC</th><th class="num">COG to rear patch</th><th class="num">Front wheel % (flat)</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`);
+}
+```
+:::
+
+::: {.data-note}
+From the smallest to the largest size; mm and degrees. **Bold** means the same on every size (within 1 mm, 0.05°, 2 mm of trail, 0.02 of the ratio, 3 mm of COG position, or 1 point of weight share). Trail is for a 700 × 45 mm tyre. The COG and weight columns use the rider at the middle of each size's height range.
+:::
+
+```{ojs}
+{
+  const stats = studyIds.map(id => {
+    const d = points.filter(p => p.bike_id === id);
+    const [a, b] = range(d.map(p => p.toRear)), [c, e] = range(d.map(p => p.fcrc));
+    return {id, name: shortName[id], group: groupOf[id], spread: b - a, lo: a, hi: b, fcLo: c, fcHi: e};
+  });
+  const steady = stats.filter(s => s.spread <= 8).sort((a, b) => a.spread - b.spread);
+  const drift = stats.filter(s => s.spread > 8).sort((a, b) => b.spread - a.spread);
+  const s = stats.find(x => x.id === "norco_search_c");
+  const cs = range(frames.filter(f => f.bike_id === "norco_search_c").map(f => f.chainstay));
+  const steer = studyIds.map(id => {
+    const g = frames.filter(f => f.bike_id === id), d = points.filter(p => p.bike_id === id);
+    const [h0, h1] = range(g.map(f => f.head_tube_angle)), [t0, t1] = range(g.map(f => f.trail_calc)), [s0, s1] = range(d.map(p => p.stem));
+    return {name: shortName[id], hta: h1 - h0, trail: t1 - t0, stem: s1 - s0};
+  });
+  const fixed = steer.filter(x => x.hta < 0.05 && x.stem < 1);
+  const varies = steer.filter(x => !(x.hta < 0.05 && x.stem < 1)).sort((a, b) => b.trail - a.trail);
+  return md`**What it shows.**
+
+- **Steering is where the groups really differ.** ${fixed.map((x, i) => `${i ? "the" : "The"} ${x.name}`).join(", ").replace(/, ([^,]*)$/, ", and $1")} keep the same head angle and stem on every size, so their trail changes by ${Math.max(...fixed.map(x => x.trail)).toFixed(0)} mm at most. On the ${varies.map(x => x.name).join(", ").replace(/, ([^,]*)$/, ", and $1")}, the head angle and stem both change with size, and trail changes by up to ${mm(varies[0].trail)} (the ${varies[0].name}).
+- **On the Search,** the front-centre to rear-centre ratio runs from ${s.fcLo.toFixed(2)} on the smallest size to ${s.fcHi.toFixed(2)} on the largest, but the rider's COG stays between ${mm(s.lo)} and ${mm(s.hi)} ahead of the rear contact patch on every size. Its chainstays run from ${cs[0]} to ${cs[1]} mm.
+- **Steady weight placement isn't unique to the modern bikes.** The COG stays within 8 mm on every size on ${steady.map(x => `the ${x.name} (${mm(x.spread)})`).join(", ").replace(/, ([^,]*)$/, ", and $1")}.
+- **It moves more** on ${drift.map(x => `the ${x.name} (${mm(x.spread)}, from ${mm(x.hi)} to ${mm(x.lo)})`).join(" and ")}. On ${drift.length > 1 ? "these bikes" : "this bike"}, small and tall riders end up with their weight in a different place over the rear wheel.
+- **The ratio tells you little about balance.** Every bike's FC ÷ RC ratio rises steeply with size, including the ones whose COG doesn't move. The distance from the COG to the contact patches is what decides how the weight splits.`;
+}
+```
+
+## 4. Where the weight goes {#weight}
+
+These charts show the share of the rider's weight carried by the front wheel, for a rider in the middle of each size's height range, seated with hands on the hoods. On a slope the split changes: going downhill, weight shifts forward onto the front wheel; going uphill, it shifts back.
+
+```{ojs}
+{
+  const [A, B] = pair;
+  const vb = sharedViewBox(pair.map(p => ({row: p.g, rider: p.r})));
+  const tile = p => {
+    const {markup, points: q} = bikeRiderMarkup(p.g, p.r, {colour: p.colour});
+    const gy = -q.groundY, c = p.cog, f = v => v.toFixed(1);
+    const label = (x, y, s, a = "middle", col = "#0b2233") => `<text x="${f(x)}" y="${f(y)}" font-size="64" font-family="Inter, sans-serif" text-anchor="${a}" fill="${col}">${s}</text>`;
+    let s = markup;
+    // contact patches
+    for (const ax of [q.rearAxle, q.frontAxle]) s += `<path d="M${f(ax.x - 22)},${f(gy)} L${f(ax.x + 22)},${f(gy)}" stroke="#0b2233" stroke-width="8"/>`;
+    // COG: drop line, then distances along the ground
+    s += `<line x1="${f(c.x)}" y1="${f(-c.y)}" x2="${f(c.x)}" y2="${f(gy)}" stroke="#0b2233" stroke-width="2" stroke-dasharray="10,8"/>`;
+    s += `<line x1="${f(q.rearAxle.x)}" y1="${f(gy + 50)}" x2="${f(q.frontAxle.x)}" y2="${f(gy + 50)}" stroke="#5b7083" stroke-width="2"/>`;
+    for (const x of [q.rearAxle.x, c.x, q.frontAxle.x]) s += `<line x1="${f(x)}" y1="${f(gy + 30)}" x2="${f(x)}" y2="${f(gy + 70)}" stroke="#5b7083" stroke-width="2"/>`;
+    s += label((q.rearAxle.x + c.x) / 2, gy + 135, `${Math.round(p.toRear)}`, "middle", "#5b7083");
+    s += label((c.x + q.frontAxle.x) / 2, gy + 135, `${Math.round(p.toFront)}`, "middle", "#5b7083");
+    s += `<circle cx="${f(c.x)}" cy="${f(-c.y)}" r="26" fill="#fff" stroke="#0b2233" stroke-width="5"/><path d="M${f(c.x)},${f(-c.y - 26)} A26,26 0 0 1 ${f(c.x + 26)},${f(-c.y)} L${f(c.x)},${f(-c.y)} Z M${f(c.x)},${f(-c.y + 26)} A26,26 0 0 1 ${f(c.x - 26)},${f(-c.y)} L${f(c.x)},${f(-c.y)} Z" fill="#0b2233"/>`;
+    s += label(c.x + 40, -c.y - 34, "COG", "start");
+    const box = `${f(vb.x0)} ${f(-vb.y1)} ${f(vb.x1 - vb.x0)} ${f(vb.y1 - vb.y0 + 170)}`;
+    return html`<figure class="mvt-drawing"><figcaption><span class="slot-dot" style="background:${p.colour}">${p.slot}</span> ${p.bike}, size ${p.size_label}: <strong>${Math.round(p.flat)}%</strong> on the front wheel on the flat</figcaption>
+      ${asHTML(`<svg viewBox="${box}" role="img" aria-label="${p.bike} with the rider's centre of gravity marked">${s}</svg>`)}</figure>`;
+  };
+  return html`<div class="mvt-panels">${pair.map(tile)}</div>`;
+}
+```
+
+```{ojs}
+md`<div class="data-note">The rider is drawn at ${riderH} cm on the size each maker recommends. The numbers along the ground are the distances (mm) from the COG to the rear and front contact patches.</div>`
+```
+
+::: {.column-page}
+```{ojs}
+legend()
+```
+```{ojs}
+viewof slope = Inputs.radio(new Map(TERRAIN.map(t => [t.label, t.key])), {value: "flat", label: "Slope"})
+```
+
+```{ojs}
+{
+  const t = TERRAIN.find(x => x.key === slope);
+  const vals = points.map(d => d[slope]);
+  const dom = [Math.floor(Math.min(...vals) / 2) * 2 - 2, Math.ceil(Math.max(...vals) / 2) * 2 + 2];
+  return html`<figure class="mvt-single"><figcaption><strong>${t.label}</strong>: share of the rider's weight on the front wheel</figcaption>${byHeight(slope, {label: "Front wheel", unit: "%", w: 760, h: 340, domain: dom})}</figure>`;
+}
+```
+:::
+
+```{ojs}
+{
+  const g = k => ({
+    modern: points.filter(d => d.group === "modern").map(d => d[k]),
+    traditional: points.filter(d => d.group === "traditional").map(d => d[k])
+  });
+  const spreadBy = k => studyIds.map(id => { const [a, b] = range(points.filter(d => d.bike_id === id).map(d => d[k])); return {name: shortName[id], s: b - a}; }).sort((a, b) => b.s - a.s);
+  const f = g("flat"), d20 = g("down20");
+  const sp = spreadBy("flat");
+  const pts = n => `${n.toFixed(0)} ${Math.round(n) === 1 ? "point" : "points"}`;
+  return md`**What it shows.**
+
+- **On the flat, every bike carries ${Math.round(Math.min(...points.map(d => d.flat)))}% to ${Math.round(Math.max(...points.map(d => d.flat)))}% of the rider's weight on the front wheel.** The groups barely differ on average (modern ${mean(f.modern).toFixed(0)}%, traditional ${mean(f.traditional).toFixed(0)}%).
+- **Between sizes of the same bike, the split moves by ${pts(sp[0].s)} at most** (the ${sp[0].name}) and ${pts(sp.at(-1).s)} at least (the ${sp.at(-1).name}). Where the weight sits is set mostly by the rider's own position, which every bike here gets roughly right.
+- **On a 20% descent** the front share rises to ${Math.round(Math.min(...d20.modern, ...d20.traditional))}% to ${Math.round(Math.max(...d20.modern, ...d20.traditional))}%, and on a 20% climb it falls to ${Math.round(Math.min(...points.map(d => d.up20)))}% to ${Math.round(Math.max(...points.map(d => d.up20)))}%.
+- **Smaller riders carry slightly more weight on the front** on most bikes.
+- **Seated is the worst case.** On steep descents most riders move back off the saddle, which these numbers don't include.`;
+}
+```
+
+## 5. Why modern bikes feel calmer {#why}
+
+```{ojs}
+{
+  const grp = (k, name) => points.filter(d => d.group === name).map(d => d[k]);
+  const brakeM = grp("brake", "modern"), brakeT = grp("brake", "traditional");
+  const toFrontM = grp("toFront", "modern"), toFrontT = grp("toFront", "traditional");
+  const trailBy = name => frames.filter(f => groupOf[f.bike_id] === name).map(f => f.trail_calc);
+  const brakeBike = studyIds.map(id => ({name: shortName[id], v: mean(points.filter(d => d.bike_id === id).map(d => d.brake))})).sort((a, b) => b.v - a.v);
+  const med = a => { const z = [...a].sort((x, y) => x - y), n = z.length; return n % 2 ? z[(n - 1) / 2] : (z[n / 2 - 1] + z[n / 2]) / 2; };
+  const trailSpread = name => studyIds.filter(id => groupOf[id] === name).map(id => { const [a, b] = range(frames.filter(f => f.bike_id === id).map(f => f.trail_calc)); return b - a; });
+  return md`Three things in the numbers line up with how riders describe the modern bikes, and one doesn't. These are this site's estimates from average body proportions, so treat them as a reason to test-ride, not a verdict.
+
+- **Steadier, more consistent steering.** The modern bikes have a median of ${med(trailBy("modern")).toFixed(0)} mm of trail across all sizes, against ${med(trailBy("traditional")).toFixed(0)} mm on the traditional ones (700 × 45 mm tyre), and keep it within ${Math.max(...trailSpread("modern")).toFixed(0)} mm from smallest to largest size. The traditional bikes' trail changes by up to ${Math.max(...trailSpread("traditional")).toFixed(0)} mm between sizes. More trail makes the front wheel straighten itself more, which feels stable at speed and on loose ground. See the [Handling page](handling.qmd) for what trail does.
+- **More bike in front of the rider.** On average, the rider's COG sits ${mm(mean(toFrontM))} behind the front contact patch on the modern bikes and ${mm(mean(toFrontT))} on the traditional ones. The longer front end does that, while the short stem keeps the hands where they'd be anyway.
+- **A little more margin before going over the bars.** Dividing that distance by the COG's height gives the hardest a rider could brake on flat ground before the rear wheel lifts (in g, ignoring tyre grip). It's ${mean(brakeM).toFixed(2)} g for the modern bikes and ${mean(brakeT).toFixed(2)} g for the traditional ones, highest on the ${brakeBike[0].name} (${brakeBike[0].v.toFixed(2)}) and lowest on the ${brakeBike.at(-1).name} (${brakeBike.at(-1).v.toFixed(2)}). A small difference, but it counts on steep, loose descents, where the slope has already used up part of it.
+- **Not a different weight split.** On the flat, the modern bikes put about the same share of weight on the front wheel as the traditional ones. Keeping the rider's COG in the same place over the rear wheel on every size isn't unique to them either; most of the traditional bikes do it too, and the Cervélo Áspero and Trek Checkpoint are the exceptions.`;
+}
+```
+
+**What this doesn't show.** Tyre grip, suspension, frame stiffness, and how the rider moves on the bike all matter as much as geometry, and none of them are in these numbers. The rider stays seated in every case, and the bike's own weight is left out.
+
+## How it was worked out {#how}
+
+- **Bikes and sizes.** Every size of the eight bikes, from the geometry charts on this site (current models, default build). Stem, crank, and seatpost setback are each maker's stock parts where published; where they aren't, the site's standard choice for the rider's height is used and marked.
+- **Riders.** One rider per size, at the middle of the maker's recommended height range. Merida publishes no height chart, so its ranges are where this site's size check rates each size as a fit. Canyon's smallest and largest sizes are open-ended on its chart, so they're given a 6 cm range like the sizes next to them.
+- **Body.** Joint positions come from the site's [rider model](rider.qmd): average body proportions (Drillis and Contini), LeMond saddle height, and hands on the hoods.
+- **Centre of gravity.** Each body segment's share of body weight, and where its centre of mass sits along it, come from Dempster's measurements as tabulated in Winter (2009). Both arms are on the hoods, and the legs are averaged over a full pedal stroke.
+- **Weight split.** Taking moments about the rear contact patch at steady speed:
+
+  front share = (COG ahead of the rear patch + COG height × slope) ÷ wheelbase
+
+  The slope is positive going downhill. The contact patches are taken directly below the axles, and the wheel radius assumes a 700 × 45 mm tyre (29 × 2.25 inch for 29er bikes).
+- **What's left out:** the bike's own weight, braking and pedalling forces, and the rider moving around. Bike fit varies a lot between people, so these are averages, not anyone's actual position.

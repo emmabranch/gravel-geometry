@@ -143,6 +143,16 @@ export function riderOnBike(g, rider, settings = {}) {
   const ankleBottom = ankleFrom(pedalBottom), ankleTop = ankleFrom(pedalTop);
   const kneeBottom = twoLink(hip, ankleBottom, thigh, shank, "forward");
   const kneeTop = twoLink(hip, ankleTop, thigh, shank, "forward");
+  // The leg at 12 crank positions, 30 degrees apart (for the centre of gravity,
+  // which averages over a pedal stroke). Angle 0 is the crank pointing forward.
+  const cycle = [];
+  for (let k = 0; k < 12; k++) {
+    const t = rad(30 * k);
+    const pedal = {x: crank * Math.cos(t), y: crank * Math.sin(t)};
+    const ankle = ankleFrom(pedal);
+    const knee = twoLink(hip, ankle, thigh, shank, "forward");
+    if (knee) cycle.push({pedal, ankle, knee});
+  }
   const kneeAngle = kneeBottom
     ? 180 - angleBetween(sub(hip, kneeBottom), sub(ankleBottom, kneeBottom))
     : 0;
@@ -180,7 +190,8 @@ export function riderOnBike(g, rider, settings = {}) {
   return {
     inputs: {height: H, inseam, crank, ...c},
     points: {saddle, seatClamp: clamp, hip, kneeBottom, ankleBottom, pedalBottom, kneeTop, ankleTop, pedalTop, shoulder, elbow, hands: cp.hoods, head, ...cp},
-    lengths: {thigh, shank, torso, upperArm, forearmToPalm},
+    lengths: {thigh, shank, torso, upperArm, forearmToPalm, forearm: P.forearm * H},
+    cycle,
     saddleHeight, kneeAngle, legOverstretched, torsoAngle, hipAngleTop, shoulderAngle,
     saddleToHoods, hoodDrop, seatpostExposed, standoverMargin, cantReach,
     fit: fitNumbers(clamp, cp.bar, saddleHeight, c.clampBelowSaddle)
@@ -271,4 +282,91 @@ export function fitFlags(r, rules = FIT_RULES) {
   const reasons = [...big, ...small, ...lean];
   if (r.legOverstretched) reasons.push("leg can't reach the pedal at this saddle height");
   return {verdict, reasons, dropRatio: drop};
+}
+
+// ---------------------------------------------------------------------------
+// Weight distribution
+//
+// Body segment masses as fractions of total body mass, and where each
+// segment's centre of mass sits along it (fraction of its length from the
+// end nearer the trunk). Dempster (1955), as tabulated in Winter,
+// Biomechanics and Motor Control of Human Movement, 4th edition (2009),
+// Table 4.1. The fractions add to 1.
+export const SEGMENT_MASS = {
+  headNeck: 0.081, trunk: 0.497,
+  upperArm: 0.028, forearm: 0.016, hand: 0.006,   // each arm
+  thigh: 0.100, shank: 0.0465, foot: 0.0145       // each leg
+};
+export const SEGMENT_COM = {upperArm: 0.436, forearm: 0.430, thigh: 0.433, shank: 0.433, foot: 0.5, trunk: 0.5};
+
+const lerp = (a, b, t) => add(a, mul(sub(b, a), t));
+
+// Whole-body centre of gravity for a rider from riderOnBike, in bike
+// coordinates (BB at 0, 0). Both arms on the hoods; the legs are averaged over
+// a full pedal stroke, with the two legs half a turn apart.
+// Simplifications: the head and neck mass sits at the head point, the hand
+// mass at the hoods, and the foot mass halfway from ankle to pedal.
+export function centreOfMass(r) {
+  const p = r.points, M = SEGMENT_MASS, C = SEGMENT_COM, L = r.lengths;
+  const parts = [];
+  const put = (name, m, at) => parts.push({name, m, x: at.x, y: at.y});
+  put("head and neck", M.headNeck, p.head);
+  put("trunk", M.trunk, lerp(p.hip, p.shoulder, C.trunk));
+  const wrist = lerp(p.elbow, p.hands, L.forearm / L.forearmToPalm);
+  put("upper arms", 2 * M.upperArm, lerp(p.shoulder, p.elbow, C.upperArm));
+  put("forearms", 2 * M.forearm, lerp(p.elbow, wrist, C.forearm));
+  put("hands", 2 * M.hand, p.hands);
+  // legs: average over the pedal stroke (each leg visits every position)
+  const avg = f => {
+    const pts = r.cycle.map(f);
+    return {x: pts.reduce((s, q) => s + q.x, 0) / pts.length, y: pts.reduce((s, q) => s + q.y, 0) / pts.length};
+  };
+  put("thighs", 2 * M.thigh, avg(q => lerp(p.hip, q.knee, C.thigh)));
+  put("shanks", 2 * M.shank, avg(q => lerp(q.knee, q.ankle, C.shank)));
+  put("feet", 2 * M.foot, avg(q => lerp(q.ankle, q.pedal, C.foot)));
+  const total = parts.reduce((s, q) => s + q.m, 0);
+  return {
+    x: parts.reduce((s, q) => s + q.m * q.x, 0) / total,
+    y: parts.reduce((s, q) => s + q.m * q.y, 0) / total,
+    parts
+  };
+}
+
+// Share of the weight on the front wheel, for a centre of gravity `cog` (bike
+// coordinates) on a bike whose points come from geometry.js bikePoints().
+// grade: slope as a fraction, positive = descending (front wheel lower),
+// negative = climbing; 0.1 is a 10% grade.
+//
+// Taking moments about the rear contact patch, with the bike at steady speed
+// (no braking or pedalling surge) and the rider not moving on the bike:
+//   front share = (COG ahead of the rear patch + COG height x grade) / wheelbase
+// The contact patches are taken directly below the axles, measured along the
+// ground, so on a slope the same formula holds in the bike's own frame.
+export function frontShare(cog, bp, grade = 0) {
+  const wb = bp.frontAxle.x - bp.rearAxle.x;
+  const ahead = cog.x - bp.rearAxle.x;
+  const height = cog.y - bp.groundY;
+  return {
+    front: (ahead + height * grade) / wb,
+    ahead, height, wheelbase: wb,
+    toRear: ahead, toFront: bp.frontAxle.x - cog.x,
+    behindBB: -cog.x
+  };
+}
+
+// The terrain cases in the study
+export const TERRAIN = [
+  {key: "flat", label: "Flat", grade: 0},
+  {key: "down10", label: "Descending 10%", grade: 0.10},
+  {key: "down20", label: "Descending 20%", grade: 0.20},
+  {key: "up10", label: "Climbing 10%", grade: -0.10},
+  {key: "up20", label: "Climbing 20%", grade: -0.20}
+];
+
+// Rider plus (optionally) bike. bike = {mass, cog} with mass in kg and cog in
+// bike coordinates; riderMass in kg.
+export function combinedCog(riderCog, riderMass, bike) {
+  if (!bike) return riderCog;
+  const m = riderMass + bike.mass;
+  return {x: (riderCog.x * riderMass + bike.cog.x * bike.mass) / m, y: (riderCog.y * riderMass + bike.cog.y * bike.mass) / m};
 }

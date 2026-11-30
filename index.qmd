@@ -7,9 +7,7 @@ description: "Compare the published geometry of current gravel bikes, put a ride
 ::::: {.hero-full .column-screen}
 
 ```{=html}
-<div class="hero-stripes" aria-hidden="true"><img src="figures/hero-stripes.svg" alt=""></div>
 <div class="hero-bg" aria-hidden="true"><img src="figures/hero-bikes.svg" alt=""></div>
-<img class="hero-motif" src="images/motif.svg" alt="">
 ```
 
 :::: {.hero-inner}
@@ -18,24 +16,28 @@ description: "Compare the published geometry of current gravel bikes, put a ride
 
 # Gravel bike geometry. [Compared, explained, and test-ridden on paper.]{.accent}
 
-Published geometry for 24 current gravel bikes, every size, typed in from the manufacturers' own charts and checked against itself. Compare them drawn to scale, put a rider on every size, or design your own.
+Published geometry for 25 current gravel bikes, every size, typed in from the manufacturers' own charts and checked against itself. Compare them drawn to scale, put a rider on every size, or design your own.
 
 [Explore the bikes](explore.qmd){.btn .btn-accent} [Compare two bikes](compare.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/gravel-geometry){.btn .btn-ghost}
 
-[Background: all 24 bikes in their middle size, drawn to scale over each other at the bottom bracket, lit up one at a time. Stripes: one per frame size, grouped by bike and coloured by trail, from twitchy (pale sand) to steady (deep periwinkle).]{.hero-note}
+[Background: all 25 bikes in their middle size, drawn to scale over each other at the bottom bracket, lit up one at a time.]{.hero-note}
 
 ::::
+
+```{=html}
+<svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"></path></svg>
+```
 
 :::::
 
 :::: {.stat-row .lift}
 ::: {.stat-box}
-[24]{.num}
+[25]{.num}
 
-[current gravel bikes from 19 brands]{.lab}
+[current gravel bikes from 20 brands]{.lab}
 :::
 ::: {.stat-box}
-[135]{.num}
+[141]{.num}
 
 [frame sizes, plus alternative flip chip and fork settings]{.lab}
 :::
@@ -62,6 +64,7 @@ A bike's geometry is the set of lengths and angles that decide how it fits and h
 - **[Fit matcher](fit.qmd):** type in where your saddle and handlebar sit now, and see which size of every bike puts you in the same place, and with what stem, spacers, and seatpost.
 - **[Design](design.qmd):** set your own geometry and see it drawn, checked, and matched to the closest production bikes.
 - **[Handling](handling.qmd):** what trail, wheelbase, and bottom bracket drop actually do to how a bike rides.
+- **[Modern vs traditional](modern.qmd):** does a long-reach, short-stem bike really fit bigger? Eight bikes compared at the handlebar, with where the rider's weight ends up on every size.
 - **[Epi studies](epi.qmd):** five small studies that borrow epidemiology's methods, from growth charts for bikes to whether smaller riders get the same bike.
 
 ## Try it: how trail changes
