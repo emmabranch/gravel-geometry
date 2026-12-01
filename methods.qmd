@@ -148,6 +148,8 @@ Re-fitting the thresholds with each bike left out and testing on that bike, the 
 
 The calibration used the standard stem and cranks for each height and an inline seatpost. After stock parts were added, the same check was rerun with each size's own parts: the verdict changed for 3.8% of size and height combinations, the share of recommended sizes flagged rose by 0.9 percentage points, the share of too-small sizes caught rose by 4 points, and too-large sizes caught didn't change. The thresholds were left as they were.
 
+**Out-of-sample check.** Height ranges for four bikes that weren't used in the calibration were added later: the Norco Search, Santa Cruz Stigmata, Specialized Diverge, and Cervélo Áspero (23 sizes). With stock parts and the same labels, the rule flagged none of the recommended sizes (0 of 205 checks, against 7.4% in the leave-one-out check). It caught 84% of sizes at least 6 cm too small (86% before), and never flagged in the wrong direction. It caught only 66% of sizes at least 6 cm too large (82% before), ranging from 85% on the Search to 56% on the Diverge. Most of the misses are sizes 6 to 12 cm too large, which the model rates as fitting. These makers' height ranges are narrow (often 5 to 8 cm per size), so the rule is better read as "clearly too large" than as a replacement for the maker's chart.
+
 ### Weight distribution {#weight-distribution}
 
 Used on the [Modern vs traditional](modern.qmd) page.

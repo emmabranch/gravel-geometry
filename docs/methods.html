@@ -72,6 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./images/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -84,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1a19f57d006699c28da41561ae3c61de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-814ee764573bdcc292eaedb461838bc6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-1a19f57d006699c28da41561ae3c61de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b0d0404da641272cde37414f0f71d057.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f06cb84bf0ff3361c8c12a233cbfafbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b0d0404da641272cde37414f0f71d057.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -153,9 +154,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/motif.svg" alt="" class="navbar-logo light-content">
+    <img src="./images/motif.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Gravel geometry explorer</span>
     </a>
@@ -446,6 +451,7 @@ window.Quarto = {
 </ul>
 <p>Re-fitting the thresholds with each bike left out and testing on that bike, the rule flagged 7.4% of recommended sizes, caught 86% of too-small and 82% of too-large sizes, and never flagged in the wrong direction. Torso and shoulder angles were tried and dropped: they change little between sizes because the arms and torso adapt.</p>
 <p>The calibration used the standard stem and cranks for each height and an inline seatpost. After stock parts were added, the same check was rerun with each size’s own parts: the verdict changed for 3.8% of size and height combinations, the share of recommended sizes flagged rose by 0.9 percentage points, the share of too-small sizes caught rose by 4 points, and too-large sizes caught didn’t change. The thresholds were left as they were.</p>
+<p><strong>Out-of-sample check.</strong> Height ranges for four bikes that weren’t used in the calibration were added later: the Norco Search, Santa Cruz Stigmata, Specialized Diverge, and Cervélo Áspero (23 sizes). With stock parts and the same labels, the rule flagged none of the recommended sizes (0 of 205 checks, against 7.4% in the leave-one-out check). It caught 84% of sizes at least 6 cm too small (86% before), and never flagged in the wrong direction. It caught only 66% of sizes at least 6 cm too large (82% before), ranging from 85% on the Search to 56% on the Diverge. Most of the misses are sizes 6 to 12 cm too large, which the model rates as fitting. These makers’ height ranges are narrow (often 5 to 8 cm per size), so the rule is better read as “clearly too large” than as a replacement for the maker’s chart.</p>
 </section>
 <section id="weight-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="weight-distribution">Weight distribution</h3>

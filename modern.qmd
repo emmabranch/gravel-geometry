@@ -20,6 +20,7 @@ import {riderOnBike, partsFor, centreOfMass, frontShare, TERRAIN} from "./js/rid
 import {bikePoints} from "./js/geometry.js"
 import {bikeRiderMarkup, sharedViewBox, fitDiagramSVG} from "./js/draw.js"
 import {fromUrl, shareButton} from "./js/share.js"
+import {ebPlot} from "./js/eb_charts.js"
 
 raw = FileAttachment("data/gravel_geometry_derived.csv").csv({typed: true})
 studyRiders = (await FileAttachment("data/study_riders.csv").csv({typed: true})).map(d => ({...d, size_label: String(d.size_label)}))
@@ -32,8 +33,8 @@ shortName = ({
 studyIds = Object.keys(shortName)
 bikeNames = studyIds.map(id => shortName[id])
 groupOf = Object.fromEntries(studyRiders.map(d => [d.bike_id, d.group]))
-groupColour = ({modern: "#2563a8", traditional: "#d2691e"})
-plotStyle = ({fontFamily: "Inter, sans-serif", fontSize: "12px", color: "#1f2a33"})
+groupColour = ({modern: "#2340FF", traditional: "#E0431B"})
+plotStyle = ({fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: "12px", color: "#111111"})
 
 frames = raw
   .filter(d => (d.is_default_config === true || d.is_default_config === "TRUE") && shortName[d.bike_id])
@@ -101,7 +102,7 @@ atHeight = studyIds.map(id => {
   return {bike: shortName[id], bike_id: id, group: groupOf[id], size_label: s.size_label, outside: s.outside,
     estimated: s.height_source !== "manufacturer chart", ...analyse(frameOf(id, s.size_label), riderH * 10)};
 })
-pair = [bikeA, bikeB].map((name, i) => ({...atHeight.find(d => d.bike === name), colour: i === 0 ? "#2563a8" : "#d2691e", slot: i === 0 ? "A" : "B"}))
+pair = [bikeA, bikeB].map((name, i) => ({...atHeight.find(d => d.bike === name), colour: i === 0 ? "#2340FF" : "#E0431B", slot: i === 0 ? "A" : "B"}))
 
 // Line chart against rider height: every bike faint, bikes A and B bold
 legend = () => html`<div class="gg-legend">
@@ -112,7 +113,7 @@ byHeight = (key, {label, unit = "mm", w = 440, h = 290, domain, fmt = x => x.toF
   const bold = points.filter(d => d.bike === bikeA || d.bike === bikeB);
   const ends = [bikeA, bikeB].map(n => bold.filter(d => d.bike === n).at(-1)).filter(Boolean)
     .sort((a, b) => b[key] - a[key]).map((d, i, a) => ({...d, _dy: a.length > 1 ? (i === 0 ? -8 : 9) : 0}));
-  return Plot.plot({
+  return ebPlot(Plot, {
     width: w, height: h, marginLeft: 48, marginRight: 110, marginBottom: 36, style: plotStyle,
     x: {label: "Rider height (cm) →", domain: [148, 202], grid: true},
     y: {label: `↑ ${label}${unit ? ` (${unit})` : ""}`, grid: true, domain, nice: !domain},
@@ -121,8 +122,8 @@ byHeight = (key, {label, unit = "mm", w = 440, h = 290, domain, fmt = x => x.toF
       Plot.line(points, {x: "height", y: key, z: "bike", stroke: "group", strokeWidth: 1.2, strokeOpacity: 0.35}),
       Plot.line(bold, {x: "height", y: key, z: "bike", stroke: "group", strokeWidth: 3}),
       Plot.dot(points, {x: "height", y: key, fill: "group", r: 3, stroke: "#fff", strokeWidth: 0.8}),
-      Plot.text(ends.filter(d => d._dy <= 0), {x: "height", y: key, text: "bike", dx: 8, dy: -8 * (ends.length > 1), textAnchor: "start", fontWeight: 600, fill: "#1f2a33"}),
-      Plot.text(ends.filter(d => d._dy > 0), {x: "height", y: key, text: "bike", dx: 8, dy: 9, textAnchor: "start", fontWeight: 600, fill: "#1f2a33"}),
+      Plot.text(ends.filter(d => d._dy <= 0), {x: "height", y: key, text: "bike", dx: 8, dy: -8 * (ends.length > 1), textAnchor: "start", fontWeight: 600, fill: "#111111"}),
+      Plot.text(ends.filter(d => d._dy > 0), {x: "height", y: key, text: "bike", dx: 8, dy: 9, textAnchor: "start", fontWeight: 600, fill: "#111111"}),
       Plot.tip(points, Plot.pointer({x: "height", y: key, maxRadius: 25,
         title: d => `${d.bike}, size ${d.size_label}\nRider ${d.height} cm${d.estimated ? " (estimated range)" : ""}\n${label}: ${fmt(d[key])}${unit ? " " + unit : ""}`}))
     ]
@@ -206,7 +207,7 @@ A frame engineer would describe a fit with three straight lines: from the bottom
   const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1]));
   const x1 = Math.max(...boxes.map(b => b[0] + b[2])), y1 = Math.max(...boxes.map(b => b[1] + b[3]));
   const vb = `${x0} ${y0} ${x1 - x0} ${y1 - y0}`;
-  return html`<div class="mvt-panels">${pair.map((p, i) => html`<figure class="mvt-drawing">
+  return html`<div class="mvt-panels">${pair.map((p, i) => html`<figure class="pair-tile">
     <figcaption><span class="slot-dot" style="background:${p.colour}">${p.slot}</span> ${p.bike}, size ${p.size_label}, ${riderH} cm rider</figcaption>
     ${asHTML(tiles[i].replace(/viewBox="[^"]+"/, `viewBox="${vb}"`))}</figure>`)}</div>`;
 }
@@ -322,20 +323,20 @@ These charts show the share of the rider's weight carried by the front wheel, fo
   const tile = p => {
     const {markup, points: q} = bikeRiderMarkup(p.g, p.r, {colour: p.colour});
     const gy = -q.groundY, c = p.cog, f = v => v.toFixed(1);
-    const label = (x, y, s, a = "middle", col = "#0b2233") => `<text x="${f(x)}" y="${f(y)}" font-size="64" font-family="Inter, sans-serif" text-anchor="${a}" fill="${col}">${s}</text>`;
+    const label = (x, y, s, a = "middle", col = "#111111") => `<text x="${f(x)}" y="${f(y)}" font-size="64" font-family="Bricolage Grotesque, sans-serif" text-anchor="${a}" fill="${col}">${s}</text>`;
     let s = markup;
     // contact patches
-    for (const ax of [q.rearAxle, q.frontAxle]) s += `<path d="M${f(ax.x - 22)},${f(gy)} L${f(ax.x + 22)},${f(gy)}" stroke="#0b2233" stroke-width="8"/>`;
+    for (const ax of [q.rearAxle, q.frontAxle]) s += `<path d="M${f(ax.x - 22)},${f(gy)} L${f(ax.x + 22)},${f(gy)}" stroke="#111111" stroke-width="8"/>`;
     // COG: drop line, then distances along the ground
-    s += `<line x1="${f(c.x)}" y1="${f(-c.y)}" x2="${f(c.x)}" y2="${f(gy)}" stroke="#0b2233" stroke-width="2" stroke-dasharray="10,8"/>`;
-    s += `<line x1="${f(q.rearAxle.x)}" y1="${f(gy + 50)}" x2="${f(q.frontAxle.x)}" y2="${f(gy + 50)}" stroke="#5b7083" stroke-width="2"/>`;
-    for (const x of [q.rearAxle.x, c.x, q.frontAxle.x]) s += `<line x1="${f(x)}" y1="${f(gy + 30)}" x2="${f(x)}" y2="${f(gy + 70)}" stroke="#5b7083" stroke-width="2"/>`;
-    s += label((q.rearAxle.x + c.x) / 2, gy + 135, `${Math.round(p.toRear)}`, "middle", "#5b7083");
-    s += label((c.x + q.frontAxle.x) / 2, gy + 135, `${Math.round(p.toFront)}`, "middle", "#5b7083");
-    s += `<circle cx="${f(c.x)}" cy="${f(-c.y)}" r="26" fill="#fff" stroke="#0b2233" stroke-width="5"/><path d="M${f(c.x)},${f(-c.y - 26)} A26,26 0 0 1 ${f(c.x + 26)},${f(-c.y)} L${f(c.x)},${f(-c.y)} Z M${f(c.x)},${f(-c.y + 26)} A26,26 0 0 1 ${f(c.x - 26)},${f(-c.y)} L${f(c.x)},${f(-c.y)} Z" fill="#0b2233"/>`;
+    s += `<line x1="${f(c.x)}" y1="${f(-c.y)}" x2="${f(c.x)}" y2="${f(gy)}" stroke="#111111" stroke-width="2" stroke-dasharray="10,8"/>`;
+    s += `<line x1="${f(q.rearAxle.x)}" y1="${f(gy + 50)}" x2="${f(q.frontAxle.x)}" y2="${f(gy + 50)}" stroke="#5A544A" stroke-width="2"/>`;
+    for (const x of [q.rearAxle.x, c.x, q.frontAxle.x]) s += `<line x1="${f(x)}" y1="${f(gy + 30)}" x2="${f(x)}" y2="${f(gy + 70)}" stroke="#5A544A" stroke-width="2"/>`;
+    s += label((q.rearAxle.x + c.x) / 2, gy + 135, `${Math.round(p.toRear)}`, "middle", "#5A544A");
+    s += label((c.x + q.frontAxle.x) / 2, gy + 135, `${Math.round(p.toFront)}`, "middle", "#5A544A");
+    s += `<circle cx="${f(c.x)}" cy="${f(-c.y)}" r="26" fill="#fff" stroke="#111111" stroke-width="5"/><path d="M${f(c.x)},${f(-c.y - 26)} A26,26 0 0 1 ${f(c.x + 26)},${f(-c.y)} L${f(c.x)},${f(-c.y)} Z M${f(c.x)},${f(-c.y + 26)} A26,26 0 0 1 ${f(c.x - 26)},${f(-c.y)} L${f(c.x)},${f(-c.y)} Z" fill="#111111"/>`;
     s += label(c.x + 40, -c.y - 34, "COG", "start");
     const box = `${f(vb.x0)} ${f(-vb.y1)} ${f(vb.x1 - vb.x0)} ${f(vb.y1 - vb.y0 + 170)}`;
-    return html`<figure class="mvt-drawing"><figcaption><span class="slot-dot" style="background:${p.colour}">${p.slot}</span> ${p.bike}, size ${p.size_label}: <strong>${Math.round(p.flat)}%</strong> on the front wheel on the flat</figcaption>
+    return html`<figure class="pair-tile"><figcaption><span class="slot-dot" style="background:${p.colour}">${p.slot}</span> <span>${p.bike}, size ${p.size_label}: <strong>${Math.round(p.flat)}%</strong> on the front wheel on the flat</span></figcaption>
       ${asHTML(`<svg viewBox="${box}" role="img" aria-label="${p.bike} with the rider's centre of gravity marked">${s}</svg>`)}</figure>`;
   };
   return html`<div class="mvt-panels">${pair.map(tile)}</div>`;
