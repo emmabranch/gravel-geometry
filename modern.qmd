@@ -31,6 +31,10 @@ shortName = ({
   canyon_grizl_cf: "Canyon Grizl", cervelo_aspero: "Cervélo Áspero"
 })
 studyIds = Object.keys(shortName)
+modelName = ({
+  norco_search_c: "Search", santacruz_stigmata: "Stigmata", merida_silex: "Silex", specialized_diverge_4: "Diverge",
+  trek_checkpoint_sl: "Checkpoint", canyon_grail_cf: "Grail", canyon_grizl_cf: "Grizl", cervelo_aspero: "Áspero"
+})
 bikeNames = studyIds.map(id => shortName[id])
 groupOf = Object.fromEntries(studyRiders.map(d => [d.bike_id, d.group]))
 groupColour = ({modern: "#2340FF", traditional: "#E0431B"})
@@ -132,9 +136,9 @@ byHeight = (key, {label, unit = "mm", w = 440, h = 290, domain, fmt = x => x.toF
 panelPair = (a, b) => html`<div class="mvt-panels">${a}${b}</div>`
 ```
 
-## 1. Does the Search fit bigger? {#fit-bigger}
+## 1. Does a longer frame fit bigger? {#fit-bigger}
 
-On paper, the Norco Search has one of the longest frames here. The left chart is the comparison most reviews make: frame reach for every size, placed at the middle of each maker's height range. The right chart adds the stem each bike is sold with, and measures to the handlebar instead.
+Long-reach bikes like the Norco Search often get described as fitting big, because reviews compare frame reach alone. The left chart is that comparison: frame reach for every size, placed at the middle of each maker's height range. The right chart adds the stem each bike is sold with, and measures to the handlebar instead. The bold lines, the "Your picks" text, and the table follow Bike A and Bike B, picked above. When the Norco Search is one of them, a box under the charts adds more detail on it.
 
 ::: {.column-page}
 ```{ojs}
@@ -159,33 +163,70 @@ legend()
   const frameGap = s.frameReach - mean(trad.map(d => d.frameReach));
   const barGap = s.barReach - mean(trad.map(d => d.barReach));
   const longer = trad.filter(d => d.barReach >= s.barReach).map(d => d.bike);
-  // across all the study's heights
-  const hs = d3.range(155, 196, 1);
-  const gaps = hs.map(h => {
+  const gaps = d3.range(155, 196, 1).map(h => {
     const at = id => { const z = sizeFor(id, h); return analyse(frameOf(id, z.size_label), h * 10); };
     const S = at("norco_search_c"), T = studyIds.filter(id => groupOf[id] === "traditional").map(at);
     return {frame: S.frameReach - mean(T.map(d => d.frameReach)), bar: S.barReach - mean(T.map(d => d.barReach))};
   });
-  return md`**What it shows.** For a **${riderH} cm** rider, the Search's frame reach is **${mm(frameGap)} longer** than the average of the five traditional bikes. Add the stems they're sold with and the gap at the handlebar ${Math.abs(barGap) < frameGap / 2 ? "shrinks" : "narrows"} to **${barGap >= 0 ? mm(barGap) : `${mm(-barGap)} the other way`}**${longer.length ? `, and the ${longer.join(" and the ")} ${longer.length > 1 ? "put" : "puts"} the bar at least as far forward` : ""}.
+  if (!pair.some(p => p.bike_id === "norco_search_c")) return html``;
+  const el = md`**The Norco Search: does it fit bigger?** For a **${riderH} cm** rider (size ${s.size_label}), the Search's frame reach is **${mm(frameGap)} longer** than the average of the five traditional bikes. Add the stems they're sold with and the gap at the handlebar ${Math.abs(barGap) < frameGap / 2 ? "shrinks" : "narrows"} to **${barGap >= 0 ? mm(barGap) : `${mm(-barGap)} the other way`}**${longer.length ? `, and the ${longer.join(" and the ")} ${longer.length > 1 ? "put" : "puts"} the bar at least as far forward` : ""}.
 
 - **Across riders from 155 to 195 cm,** the Search's frame is on average ${mm(mean(gaps.map(d => d.frame)))} longer than the traditional bikes', but its bar is only ${mm(mean(gaps.map(d => d.bar)))} further forward.
 - **Why the gap closes:** the Search comes with a ${mm(s.stem)} stem on every size, while the traditional bikes use ${range(trad.map(d => d.stem)).map(x => Math.round(x)).join(" to ")} mm stems at this height, and longer ones on bigger sizes.
-- **So the Search doesn't fit much bigger;** it puts more of the same length into the frame and less into the stem. Saddle-to-bar distance, the number a fitter would compare, is ${mm(s.saddleToBar)} on the Search against ${range(trad.map(d => d.saddleToBar)).map(x => Math.round(x)).join(" to ")} mm on the traditional bikes for this rider.`;
+- **So the Search doesn't fit much bigger;** it puts more of the same length into the frame and less into the stem. Saddle to bar, the number a fitter would compare, is ${mm(s.saddleToBar)} on the Search against ${range(trad.map(d => d.saddleToBar)).map(x => Math.round(x)).join(" to ")} mm on the traditional bikes for this rider.`;
+  el.classList.add("mvt-search-box");
+  return el;
+}
+```
+
+```{ojs}
+{
+  const [A, B] = pair;
+  const nameA = modelName[A.bike_id], nameB = modelName[B.bike_id];
+  const otherGroup = A.group === "modern" ? "traditional" : "modern";
+  const others = atHeight.filter(d => d.group === otherGroup);
+  const len = x => `${mm(Math.abs(x))} ${x >= 0 ? "longer" : "shorter"}`;
+  const fwd = x => `${mm(Math.abs(x))} further ${x >= 0 ? "forward" : "back"}`;
+  // what the stems do to a difference in frame reach
+  const stemsDo = (frame, bar) => {
+    if (Math.abs(frame) < 3) return "The frames are within a few millimetres of each other, so the stems decide where the bar ends up.";
+    if (Math.sign(bar) !== Math.sign(frame) && Math.abs(bar) >= 3) return `The stems more than make up the difference: the bar ends up on the other side.`;
+    if (Math.abs(bar) < Math.abs(frame)) return `The stems take up ${mm(Math.abs(frame) - Math.abs(bar))} of the ${mm(Math.abs(frame))} difference in frame reach.`;
+    return "Here the stems add to the difference rather than closing it.";
+  };
+  // across the study's heights, Bike A against the other group's average
+  const gaps = d3.range(155, 196, 1).map(h => {
+    const at = id => { const z = sizeFor(id, h); return analyse(frameOf(id, z.size_label), h * 10); };
+    const S = at(A.bike_id), T = studyIds.filter(id => groupOf[id] === otherGroup).map(at);
+    return {frame: S.frameReach - mean(T.map(d => d.frameReach)), bar: S.barReach - mean(T.map(d => d.barReach))};
+  });
+  const groupFrame = A.frameReach - mean(others.map(d => d.frameReach)), groupBar = A.barReach - mean(others.map(d => d.barReach));
+  const pairLine = A.bike_id === B.bike_id
+    ? `- **Pick a different Bike B** above to compare two bikes.`
+    : `- **${A.bike} vs ${B.bike}:** the ${nameA}'s frame reach is ${len(A.frameReach - B.frameReach)} (${Math.round(A.frameReach)} vs ${Math.round(B.frameReach)} mm). With the stems they're sold with (${Math.round(A.stem)} and ${Math.round(B.stem)} mm), its bar sits ${fwd(A.barReach - B.barReach)}. ${stemsDo(A.frameReach - B.frameReach, A.barReach - B.barReach)} Saddle to bar, the number a fitter would compare, is ${mm(A.saddleToBar)} on the ${nameA} and ${mm(B.saddleToBar)} on the ${nameB}.`;
+  const isSearch = A.bike_id === "norco_search_c";
+  return md`**Your picks.** For a **${riderH} cm** rider on the size each maker recommends:
+
+${pairLine}
+${isSearch ? "" : `- **${A.bike} vs the ${otherGroup} bikes:** its frame reach is ${len(groupFrame)} than their average, and at the bar it's ${fwd(groupBar)}. ${stemsDo(groupFrame, groupBar)}
+- **Across riders from 155 to 195 cm,** the ${nameA}'s frame averages ${len(mean(gaps.map(d => d.frame)))} than the ${otherGroup} bikes', and its bar ${fwd(mean(gaps.map(d => d.bar)))}.`}
+- **The stems:** the ${nameA} comes with ${range(points.filter(d => d.bike_id === A.bike_id).map(d => d.stem)).map(x => Math.round(x)).filter((x, i, a) => a.indexOf(x) === i).join(" to ")} mm stems across its sizes; the ${otherGroup} bikes use ${range(others.map(d => d.stem)).map(x => Math.round(x)).join(" to ")} mm at this height.`;
 }
 ```
 
 ::: {.results-table .column-page-inset}
 ```{ojs}
 {
-  const s = atHeight.find(d => d.bike_id === "norco_search_c");
-  const rows = atHeight.map(d => `<tr><th scope="row"><span class="mvt-dot" style="background:${groupColour[d.group]}"></span>${d.bike}</th>
+  const s = pair[0];
+  const tag = d => pair.filter(p => p.bike_id === d.bike_id).map(p => ` <span class="slot-dot" style="background:${p.colour}">${p.slot}</span>`).join("");
+  const rows = atHeight.map(d => `<tr><th scope="row"><span class="mvt-dot" style="background:${groupColour[d.group]}"></span>${d.bike}${tag(d)}</th>
     <td>${d.size_label}${d.outside ? " *" : ""}${d.estimated ? " †" : ""}</td>
     <td class="num">${Math.round(d.frameReach)}</td><td class="num">${d.bike_id === s.bike_id ? "" : signed(d.frameReach - s.frameReach)}</td>
     <td class="num">${Math.round(d.stem)}${d.assumed.includes("stem length") ? " ‡" : ""}</td>
     <td class="num">${Math.round(d.barReach)}</td><td class="num">${d.bike_id === s.bike_id ? "" : signed(d.barReach - s.barReach)}</td>
     <td class="num">${Math.round(d.saddleToBar)}</td></tr>`).join("");
   return asHTML(`<div class="compare-scroll"><table class="compare-table">
-    <thead><tr><th>Bike</th><th>Size for ${riderH} cm</th><th class="num">Frame reach</th><th class="num">vs Search</th><th class="num">Stock stem</th><th class="num">Bar reach</th><th class="num">vs Search</th><th class="num">Saddle to bar</th></tr></thead>
+    <thead><tr><th>Bike</th><th>Size for ${riderH} cm</th><th class="num">Frame reach</th><th class="num">vs ${modelName[s.bike_id]}</th><th class="num">Stock stem</th><th class="num">Bar reach</th><th class="num">vs ${modelName[s.bike_id]}</th><th class="num">Saddle to bar</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`);
 }
 ```
@@ -293,8 +334,11 @@ From the smallest to the largest size; mm and degrees. **Bold** means the same o
   });
   const steady = stats.filter(s => s.spread <= 8).sort((a, b) => a.spread - b.spread);
   const drift = stats.filter(s => s.spread > 8).sort((a, b) => b.spread - a.spread);
-  const s = stats.find(x => x.id === "norco_search_c");
-  const cs = range(frames.filter(f => f.bike_id === "norco_search_c").map(f => f.chainstay));
+  const ratioLine = s => {
+    const cs = range(frames.filter(f => f.bike_id === s.id).map(f => f.chainstay));
+    return `- **On the ${s.name},** the front-centre to rear-centre ratio runs from ${s.fcLo.toFixed(2)} on the smallest size to ${s.fcHi.toFixed(2)} on the largest, ${s.spread <= 8 ? `but the rider's COG stays between ${mm(s.lo)} and ${mm(s.hi)} ahead of the rear contact patch on every size.` : `and the rider's COG moves between ${mm(s.lo)} and ${mm(s.hi)} ahead of the rear contact patch, a ${mm(s.spread)} spread across sizes.`} ${cs[1] > cs[0] ? `Its chainstays run from ${cs[0]} to ${cs[1]} mm.` : `Its chainstays are ${cs[0]} mm on every size.`}`;
+  };
+
   const steer = studyIds.map(id => {
     const g = frames.filter(f => f.bike_id === id), d = points.filter(p => p.bike_id === id);
     const [h0, h1] = range(g.map(f => f.head_tube_angle)), [t0, t1] = range(g.map(f => f.trail_calc)), [s0, s1] = range(d.map(p => p.stem));
@@ -305,7 +349,7 @@ From the smallest to the largest size; mm and degrees. **Bold** means the same o
   return md`**What it shows.**
 
 - **Steering is where the groups really differ.** ${fixed.map((x, i) => `${i ? "the" : "The"} ${x.name}`).join(", ").replace(/, ([^,]*)$/, ", and $1")} keep the same head angle and stem on every size, so their trail changes by ${Math.max(...fixed.map(x => x.trail)).toFixed(0)} mm at most. On the ${varies.map(x => x.name).join(", ").replace(/, ([^,]*)$/, ", and $1")}, the head angle and stem both change with size, and trail changes by up to ${mm(varies[0].trail)} (the ${varies[0].name}).
-- **On the Search,** the front-centre to rear-centre ratio runs from ${s.fcLo.toFixed(2)} on the smallest size to ${s.fcHi.toFixed(2)} on the largest, but the rider's COG stays between ${mm(s.lo)} and ${mm(s.hi)} ahead of the rear contact patch on every size. Its chainstays run from ${cs[0]} to ${cs[1]} mm.
+${[...new Set([bikeA, bikeB])].map(n => ratioLine(stats.find(x => x.name === n))).join("\n")}
 - **Steady weight placement isn't unique to the modern bikes.** The COG stays within 8 mm on every size on ${steady.map(x => `the ${x.name} (${mm(x.spread)})`).join(", ").replace(/, ([^,]*)$/, ", and $1")}.
 - **It moves more** on ${drift.map(x => `the ${x.name} (${mm(x.spread)}, from ${mm(x.hi)} to ${mm(x.lo)})`).join(" and ")}. On ${drift.length > 1 ? "these bikes" : "this bike"}, small and tall riders end up with their weight in a different place over the rear wheel.
 - **The ratio tells you little about balance.** Every bike's FC ÷ RC ratio rises steeply with size, including the ones whose COG doesn't move. The distance from the COG to the contact patches is what decides how the weight splits.`;
