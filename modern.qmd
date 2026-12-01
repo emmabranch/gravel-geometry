@@ -36,6 +36,8 @@ modelName = ({
   trek_checkpoint_sl: "Checkpoint", canyon_grail_cf: "Grail", canyon_grizl_cf: "Grizl", cervelo_aspero: "Áspero"
 })
 bikeNames = studyIds.map(id => shortName[id])
+modernNames = studyIds.filter(id => groupOf[id] === "modern").map(id => shortName[id])
+traditionalNames = studyIds.filter(id => groupOf[id] === "traditional").map(id => shortName[id])
 groupOf = Object.fromEntries(studyRiders.map(d => [d.bike_id, d.group]))
 groupColour = ({modern: "#2340FF", traditional: "#E0431B"})
 plotStyle = ({fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: "12px", color: "#111111"})
@@ -92,8 +94,8 @@ signed = x => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x))}`
 ::: {.gg-card .study-controls}
 ```{ojs}
 viewof riderH = Inputs.range([152, 198], {step: 1, value: fromUrl("h", 175, {min: 152, max: 198}), label: "Rider height (cm)"})
-viewof bikeA = Inputs.select(bikeNames, {value: fromUrl("a", "Norco Search", {options: bikeNames}), label: "Bike A"})
-viewof bikeB = Inputs.select(bikeNames, {value: fromUrl("b", "Specialized Diverge", {options: bikeNames}), label: "Bike B"})
+viewof bikeA = Inputs.select(modernNames, {value: fromUrl("a", "Norco Search", {options: modernNames}), label: "Modern bike (A)"})
+viewof bikeB = Inputs.select(traditionalNames, {value: fromUrl("b", "Specialized Diverge", {options: traditionalNames}), label: "Traditional bike (B)"})
 shareButton({h: riderH, a: bikeA, b: bikeB}, "Share this view")
 ```
 :::
@@ -138,7 +140,7 @@ panelPair = (a, b) => html`<div class="mvt-panels">${a}${b}</div>`
 
 ## 1. Does a longer frame fit bigger? {#fit-bigger}
 
-Long-reach bikes like the Norco Search often get described as fitting big, because reviews compare frame reach alone. The left chart is that comparison: frame reach for every size, placed at the middle of each maker's height range. The right chart adds the stem each bike is sold with, and measures to the handlebar instead. The bold lines, the "Your picks" text, and the table follow Bike A and Bike B, picked above. When the Norco Search is one of them, a box under the charts adds more detail on it.
+Long-reach bikes like the Norco Search often get described as fitting big, because reviews compare frame reach alone. The left chart is that comparison: frame reach for every size, placed at the middle of each maker's height range. The right chart adds the stem each bike is sold with, and measures to the handlebar instead. The bold lines, the "Your picks" text, and the table follow the modern bike (A) and traditional bike (B) picked above. When the modern bike is the Norco Search, a box under the charts adds more detail on it.
 
 ::: {.column-page}
 ```{ojs}
@@ -194,7 +196,7 @@ legend()
     if (Math.abs(bar) < Math.abs(frame)) return `The stems take up ${mm(Math.abs(frame) - Math.abs(bar))} of the ${mm(Math.abs(frame))} difference in frame reach.`;
     return "Here the stems add to the difference rather than closing it.";
   };
-  // across the study's heights, Bike A against the other group's average
+  // across the study's heights, the modern bike against the traditional average
   const gaps = d3.range(155, 196, 1).map(h => {
     const at = id => { const z = sizeFor(id, h); return analyse(frameOf(id, z.size_label), h * 10); };
     const S = at(A.bike_id), T = studyIds.filter(id => groupOf[id] === otherGroup).map(at);
