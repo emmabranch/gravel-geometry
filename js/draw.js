@@ -15,7 +15,7 @@ function dot(p, r, fill, extra = "") {
 }
 
 // The parts of the picture, in drawing order, for one bike and its rider
-export function bikeRiderMarkup(row, rider, {colour = "#2340FF", riderColour = "#111111", showRider = true} = {}) {
+export function bikeRiderMarkup(row, rider, {colour = "#526340", riderColour = "#111111", showRider = true} = {}) {
   const p = bikePoints(row);
   let s = "";
 
@@ -52,7 +52,7 @@ export function bikeRiderMarkup(row, rider, {colour = "#2340FF", riderColour = "
       s += line(q.hip, q.kneeBottom, riderColour, 5);
       s += line(q.kneeBottom, q.ankleBottom, riderColour, 5);
     } else {
-      s += line(q.hip, q.ankleBottom, "#A3241A", 5, `stroke-dasharray="6,5"`);
+      s += line(q.hip, q.ankleBottom, "#5F6BD6", 5, `stroke-dasharray="6,5"`);
     }
     s += line(q.ankleBottom, q.pedalBottom, riderColour, 3.5);
 
@@ -114,13 +114,13 @@ export function fitDiagramSVG(row, rider, {colour = "#526340", label = "Fit meas
   for (const pt of [seat, {x: 0, y: 0}, bar]) s += line(pt, {x: pt.x, y: g}, dim, 1.2, dash);
   s += line({x: seat.x, y: g}, {x: bar.x, y: g}, dim, 1.2, dash);
   // straight lines: BB to bar, saddle to bar, BB to saddle
-  s += line({x: 0, y: 0}, bar, "#E0431B", 2, dash) + line(seat, bar, "#2340FF", 2, dash) + line({x: 0, y: 0}, seat, "#526340", 2, dash);
+  s += line({x: 0, y: 0}, bar, "#5F6BD6", 2, dash) + line(seat, bar, "#111111", 2, dash) + line({x: 0, y: 0}, seat, "#526340", 2, dash);
   for (const pt of [seat, bar]) s += dot(pt, 11, hi);
   // labels
   s += txt(seat.x - 10, seat.y + 40, "seatpost clamp", `text-anchor="end"`);
   s += txt(bar.x + 18, bar.y + 34, "bar clamp");
-  s += txt((seat.x + bar.x) / 2, (seat.y + bar.y) / 2 + 26, `saddle to bar ${fit.saddleToBar.toFixed(0)}`, `text-anchor="middle" fill="#2340FF"`);
-  s += txt(bar.x * 0.42 + 24, bar.y * 0.42, `BB to bar ${fit.bbToBar.toFixed(0)}`, `fill="#E0431B"`);
+  s += txt((seat.x + bar.x) / 2, (seat.y + bar.y) / 2 + 26, `saddle to bar ${fit.saddleToBar.toFixed(0)}`, `text-anchor="middle" fill="#111111"`);
+  s += txt(bar.x * 0.42 + 24, bar.y * 0.42, `BB to bar ${fit.bbToBar.toFixed(0)}`, `fill="#5F6BD6"`);
   s += txt(seat.x - 16, seat.y * 0.55, `BB to clamp ${fit.bbToClamp.toFixed(0)}`, `text-anchor="end" fill="#526340"`);
   s += txt(seat.x / 2, g + 16, `setback ${fit.setback.toFixed(0)}`, `text-anchor="middle" fill="${dim}"`);
   s += txt(bar.x / 2, g + 16, `reach ${fit.barReach.toFixed(0)}`, `text-anchor="middle" fill="${dim}"`);

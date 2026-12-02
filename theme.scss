@@ -17,9 +17,9 @@
   --eb-stripe: #111111;
 
   /* Bike categories (validated for colour-vision differences; each also has its own marker shape) */
-  --gg-race: #2340FF;
-  --gg-allround: #E0431B;
-  --gg-adventure: #00664B;
+  --gg-race: #526340;
+  --gg-allround: #5F6BD6;
+  --gg-adventure: #111111;
 }
 
 /* Pages without a hero: a little more space under the navbar */
@@ -161,9 +161,9 @@ body:has(.hero-full) #title-block-header { display: none; }
   --input-width: 100%;
   --label-width: 100%;
 }
-.slot-a { --slot: #2340FF; }
-.slot-b { --slot: #E0431B; }
-.slot-c { --slot: #00664B; }
+.slot-a { --slot: #526340; }
+.slot-b { --slot: #5F6BD6; }
+.slot-c { --slot: #111111; }
 .slot-head {
   display: flex; align-items: center; gap: 0.55rem;
   padding-bottom: 0.65rem; margin-bottom: 0.25rem;
@@ -424,5 +424,5 @@ body:has(.hero-full) #title-block-header { display: none; }
 .mvt-single figcaption { font-size: 0.9rem; margin-bottom: 0.25rem; }
 .mvt-single svg { max-width: 100%; height: auto; }
 @media (max-width: 800px) { .mvt-panels, .mvt-panels.mvt-three { grid-template-columns: minmax(0, 1fr); } }
-.mvt-search-box { background: #ffffff; border: 2px solid #111111; border-left: 6px solid #2340FF; box-shadow: 4px 4px 0 #111111; padding: 0.9rem 1.1rem; margin: 1rem 0 1.25rem; }
+.mvt-search-box { background: #ffffff; border: 2px solid #111111; border-left: 6px solid #526340; box-shadow: 4px 4px 0 #111111; padding: 0.9rem 1.1rem; margin: 1rem 0 1.25rem; }
 .mvt-search-box ul { margin-bottom: 0; }

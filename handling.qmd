@@ -112,15 +112,15 @@ steerDiagram = {
   s += ln(crown, htTop, `stroke="#111111" stroke-width="16" stroke-linecap="round"`);
   s += ln([0, R], crown, `stroke="#526340" stroke-width="9" stroke-linecap="round"`);
   // offset: from the axle at right angles to the axis
-  s += ln([0, R], Q, `stroke="#E0431B" stroke-width="4"`);
+  s += ln([0, R], Q, `stroke="#111111" stroke-width="4"`);
   s += `<circle cx="0" cy="${Y(R)}" r="9" fill="#111111"/>`;
   // trail: along the ground from the contact patch to where the axis lands
-  s += ln([0, -28], [t, -28], `stroke="#2340FF" stroke-width="5"`);
-  s += ln([0, -14], [0, -42], `stroke="#2340FF" stroke-width="3"`) + ln([t, -14], [t, -42], `stroke="#2340FF" stroke-width="3"`);
-  s += `<circle cx="0" cy="0" r="7" fill="#2340FF"/><circle cx="${G[0]}" cy="0" r="7" fill="#5A544A"/>`;
+  s += ln([0, -28], [t, -28], `stroke="#5F6BD6" stroke-width="5"`);
+  s += ln([0, -14], [0, -42], `stroke="#5F6BD6" stroke-width="3"`) + ln([t, -14], [t, -42], `stroke="#5F6BD6" stroke-width="3"`);
+  s += `<circle cx="0" cy="0" r="7" fill="#5F6BD6"/><circle cx="${G[0]}" cy="0" r="7" fill="#5A544A"/>`;
   const txt = (x, y, str, attrs = "") => `<text x="${x}" y="${Y(y)}" font-size="40" font-family="Bricolage Grotesque, sans-serif" ${attrs}>${str}</text>`;
-  s += txt(Math.min(t, 0) - 10, -88, `trail ${fmt(t)} mm`, `fill="#2340FF" font-weight="700" text-anchor="${t >= 0 ? "start" : "end"}"`);
-  s += txt(Q[0] - 20, Q[1] + 30, `offset ${off} mm`, `fill="#E0431B" font-weight="600" text-anchor="end"`);
+  s += txt(Math.min(t, 0) - 10, -88, `trail ${fmt(t)} mm`, `fill="#5F6BD6" font-weight="700" text-anchor="${t >= 0 ? "start" : "end"}"`);
+  s += txt(Q[0] - 20, Q[1] + 30, `offset ${off} mm`, `fill="#111111" font-weight="600" text-anchor="end"`);
   s += txt(htTop[0] - 30, htTop[1] + 10, `head angle ${hta}°`, `fill="#111111" font-weight="600" text-anchor="end"`);
   s += txt(G[0] + 18, 34, "steering axis", `fill="#5A544A" font-size="32"`);
   const el = document.createElement("div");
@@ -188,16 +188,16 @@ lenDiagram = {
   s += `<line x1="${rear - R - 40}" y1="0" x2="${front + R + 40}" y2="0" stroke="#C9C1B3" stroke-width="2"/>`;
   for (const x of [rear, front]) s += `<circle cx="${x}" cy="${Y(R)}" r="${R}" fill="none" stroke="#B7C48F" stroke-width="6" stroke-opacity="0.7"/><circle cx="${x}" cy="${Y(R)}" r="9" fill="#111111"/>`;
   s += `<line x1="${rear}" y1="${Y(R)}" x2="0" y2="${Y(bbY)}" stroke="#526340" stroke-width="10" stroke-linecap="round"/>`;
-  s += `<line x1="0" y1="${Y(bbY)}" x2="${front}" y2="${Y(R)}" stroke="#E0431B" stroke-width="4" stroke-dasharray="14,10"/>`;
+  s += `<line x1="0" y1="${Y(bbY)}" x2="${front}" y2="${Y(R)}" stroke="#111111" stroke-width="4" stroke-dasharray="14,10"/>`;
   s += `<circle cx="0" cy="${Y(bbY)}" r="20" fill="#fff" stroke="#111111" stroke-width="6"/>`;
   // wheelbase bracket
   const yb = -60;
-  s += `<line x1="${rear}" y1="${-yb}" x2="${front}" y2="${-yb}" stroke="#2340FF" stroke-width="5"/>`;
-  for (const x of [rear, front]) s += `<line x1="${x}" y1="${-yb - 16}" x2="${x}" y2="${-yb + 16}" stroke="#2340FF" stroke-width="3"/>`;
+  s += `<line x1="${rear}" y1="${-yb}" x2="${front}" y2="${-yb}" stroke="#5F6BD6" stroke-width="5"/>`;
+  for (const x of [rear, front]) s += `<line x1="${x}" y1="${-yb - 16}" x2="${x}" y2="${-yb + 16}" stroke="#5F6BD6" stroke-width="3"/>`;
   const txt = (x, y, str, attrs = "") => `<text x="${x}" y="${Y(y)}" font-size="62" font-family="Bricolage Grotesque, sans-serif" text-anchor="middle" ${attrs}>${str}</text>`;
-  s += txt((rear + front) / 2, yb - 78, `wheelbase ${fmt(wb)} mm`, `fill="#2340FF" font-weight="700"`);
+  s += txt((rear + front) / 2, yb - 78, `wheelbase ${fmt(wb)} mm`, `fill="#5F6BD6" font-weight="700"`);
   s += txt(rear - 40, 2 * R + 50, `chainstay ${cs}`, `fill="#526340" font-weight="600"`);
-  s += txt(front + 40, 2 * R + 50, `front centre ${fc}`, `fill="#E0431B" font-weight="600"`);
+  s += txt(front + 40, 2 * R + 50, `front centre ${fc}`, `fill="#111111" font-weight="600"`);
   const x0 = -460 - R - 60, w = 460 + 720 + 2 * R + 120;
   const el = document.createElement("div");
   el.className = "handling-svg";
@@ -268,10 +268,10 @@ htDiagram = {
   s += `<circle cx="0" cy="${Y(bbHeight)}" r="20" fill="#fff" stroke="#111111" stroke-width="6"/>`;
   // brackets
   const br = (x, y1, y2, c) => `<line x1="${x}" y1="${Y(y1)}" x2="${x}" y2="${Y(y2)}" stroke="${c}" stroke-width="5"/><line x1="${x - 14}" y1="${Y(y1)}" x2="${x + 14}" y2="${Y(y1)}" stroke="${c}" stroke-width="3"/><line x1="${x - 14}" y1="${Y(y2)}" x2="${x + 14}" y2="${Y(y2)}" stroke="${c}" stroke-width="3"/>`;
-  s += br(110, R, bbHeight, "#E0431B") + br(110, pedalClear, 0, "#2340FF");
+  s += br(110, R, bbHeight, "#111111") + br(110, pedalClear, 0, "#5F6BD6");
   const txt = (x, y, str, attrs = "") => `<text x="${x}" y="${Y(y)}" font-size="50" font-family="Bricolage Grotesque, sans-serif" ${attrs}>${str}</text>`;
-  s += txt(140, (R + bbHeight) / 2 - 20, `drop ${drop} mm`, `fill="#E0431B" font-weight="700"`);
-  s += txt(140, pedalClear / 2 - 20, `${fmt(pedalClear)} mm`, `fill="#2340FF" font-weight="700"`);
+  s += txt(140, (R + bbHeight) / 2 - 20, `drop ${drop} mm`, `fill="#111111" font-weight="700"`);
+  s += txt(140, pedalClear / 2 - 20, `${fmt(pedalClear)} mm`, `fill="#5F6BD6" font-weight="700"`);
   s += txt(rear - R + 10, R + 24, "axle line", `fill="#5A544A" font-size="46"`);
   const el = document.createElement("div");
   el.className = "handling-svg";

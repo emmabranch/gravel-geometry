@@ -19,7 +19,7 @@ bikes = raw.map(d => ({
 
 bikeList = Array.from(new Set(bikes.map(d => d.label))).sort((a, b) => a.localeCompare(b))
 
-slotColours = ({A: "#2340FF", B: "#E0431B", C: "#00664B"})
+slotColours = ({A: "#526340", B: "#5F6BD6", C: "#111111"})   // project olive, periwinkle, and ink
 categoryNames = ({"race": "Race", "all-round": "All-round", "adventure": "Adventure"})
 
 configsFor = bike => Array.from(new Set(bikes.filter(d => d.label === bike).map(d => d.config)))

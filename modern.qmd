@@ -6,7 +6,7 @@ description: "Does a long-reach, short-stem gravel bike really fit bigger? Eight
 Gravel bikes are moving towards what mountain bikes did ten years ago: a longer frame with a short stem, rather than a short frame with a long stem. Bikes built that way often get described as "fitting big", because the usual comparison is frame reach alone. But nobody rides a frame without a stem. This study compares eight bikes the way you actually sit on them, and looks at where the rider's weight ends up on every size.
 
 ::: {.study-nav}
-[1. Does it fit bigger?](#fit-bigger) [2. Saddle, BB, and bar](#triangle) [3. The same bike in every size?](#consistency) [4. Where the weight goes](#weight) [5. Why it feels calmer](#why) [How it was worked out](#how)
+[1. Does it fit bigger?](#fit-bigger) [2. Saddle, BB, and bar](#triangle) [3. The same bike in every size?](#consistency) [4. Where the weight goes](#weight) [5. What could make it feel calmer](#why) [How it was worked out](#how)
 :::
 
 **The two groups.** These labels are this study's, not the brands'. They describe how each range is built across its sizes.
@@ -39,7 +39,7 @@ bikeNames = studyIds.map(id => shortName[id])
 modernNames = studyIds.filter(id => groupOf[id] === "modern").map(id => shortName[id])
 traditionalNames = studyIds.filter(id => groupOf[id] === "traditional").map(id => shortName[id])
 groupOf = Object.fromEntries(studyRiders.map(d => [d.bike_id, d.group]))
-groupColour = ({modern: "#2340FF", traditional: "#E0431B"})
+groupColour = ({modern: "#526340", traditional: "#5F6BD6"})
 plotStyle = ({fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: "12px", color: "#111111"})
 
 frames = raw
@@ -108,7 +108,7 @@ atHeight = studyIds.map(id => {
   return {bike: shortName[id], bike_id: id, group: groupOf[id], size_label: s.size_label, outside: s.outside,
     estimated: s.height_source !== "manufacturer chart", ...analyse(frameOf(id, s.size_label), riderH * 10)};
 })
-pair = [bikeA, bikeB].map((name, i) => ({...atHeight.find(d => d.bike === name), colour: i === 0 ? "#2340FF" : "#E0431B", slot: i === 0 ? "A" : "B"}))
+pair = [bikeA, bikeB].map((name, i) => ({...atHeight.find(d => d.bike === name), colour: i === 0 ? "#526340" : "#5F6BD6", slot: i === 0 ? "A" : "B"}))
 
 // Line chart against rider height: every bike faint, bikes A and B bold
 legend = () => html`<div class="gg-legend">
@@ -431,7 +431,7 @@ viewof slope = Inputs.radio(new Map(TERRAIN.map(t => [t.label, t.key])), {value:
 }
 ```
 
-## 5. Why modern bikes feel calmer {#why}
+## 5. What could make modern bikes feel calmer {#why}
 
 ```{ojs}
 {

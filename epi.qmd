@@ -17,7 +17,7 @@ import {ebPlot} from "./js/eb_charts.js"
 
 ```{ojs}
 //| output: false
-categoryColours = new Map([["race", "#2340FF"], ["all-round", "#E0431B"], ["adventure", "#00664B"]])
+categoryColours = new Map([["race", "#526340"], ["all-round", "#5F6BD6"], ["adventure", "#111111"]])   // project olive, periwinkle, and ink
 categoryNames = ({"race": "Race", "all-round": "All-round", "adventure": "Adventure"})
 plotStyle = ({fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: "12px", color: "#111111"})
 
@@ -79,7 +79,7 @@ measureOrder = ["Wheelbase", "Fork offset", "Trail", "Top tube"]
 ```
 :::
 
-**What it shows.** The charts mostly agree with themselves, so the typed-in numbers can be trusted. The exceptions come from brands measuring things slightly differently, not from typing mistakes.
+**What it shows.** The charts mostly agree with themselves, which suggests few transcription errors in the typed-in numbers. The exceptions fit brands measuring things slightly differently rather than typing mistakes.
 
 - **Wheelbase and fork offset agree almost perfectly**, within about ±1.3 mm. The charts are internally consistent, and the method this site uses to estimate missing fork offsets is reliable.
 - **Trail agrees within about ±4 mm.** Most of the spread is the reference tyre: each brand assumes a different tyre when it calculates trail, and few say which.
@@ -223,7 +223,7 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
   const unit = endMeasure === "hta" || endMeasure === "sta" ? "°" : " mm";
   const sKey = endMeasure + "S", lKey = endMeasure + "L";
   const data = [...ends].sort((a, b) => (a[sKey] - a[lKey]) - (b[sKey] - b[lKey]));
-  const ref = endMeasure === "toe" ? [Plot.ruleX([90], {stroke: "#A3241A", strokeDasharray: "4,3"}), Plot.text([90], {x: d => d, frameAnchor: "top", text: () => "90 mm: about where a shoe reaches", dy: -10, textAnchor: "middle", fontSize: 10.5, fill: "#7a2508"})] : [];
+  const ref = endMeasure === "toe" ? [Plot.ruleX([90], {stroke: "#111111", strokeDasharray: "4,3"}), Plot.text([90], {x: d => d, frameAnchor: "top", text: () => "90 mm: about where a shoe reaches", dy: -10, textAnchor: "middle", fontSize: 10.5, fill: "#7a2508"})] : [];
   return ebPlot(Plot, {
     width: Math.min(width, 1000), height: 24 * data.length + 70, marginTop: 30, marginLeft: 200, style: plotStyle,
     x: {label: `${{toe: "Toe clearance", trail: "Trail (700 × 45)", hta: "Head angle", sta: "Seat angle"}[endMeasure]} (${unit.trim()}) →`, grid: true, nice: true},
@@ -239,7 +239,7 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
 ```
 :::
 
-[Filled dot: smallest size. Open dot: largest size. Bikes are sorted by the gap between them. On toe clearance, the red dashed line marks 90 mm, roughly how far a shoe sticks out ahead of the pedal axle. A dot left of it means the toe can touch the front tyre when turning at low speed.]{.data-note}
+[Filled dot: smallest size. Open dot: largest size. Bikes are sorted by the gap between them. On toe clearance, the dashed line marks 90 mm, roughly how far a shoe sticks out ahead of the pedal axle. A dot left of it means the toe can touch the front tyre when turning at low speed.]{.data-note}
 
 ```{ojs}
 {
@@ -295,7 +295,7 @@ cs = Object.fromEntries(clusterSummary.map(d => [d.item, d.value]))
 :::
 
 
-[Colour: the site's label (blue race, amber all-round, berry adventure). Shape: the geometry group (circle race-like, square all-round-like, triangle adventure-like). Dark outline: the two disagree. The axes are the first two principal components, which compress the six measures into two directions.]{.data-note}
+[Colour: the site's label (olive race, periwinkle all-round, black adventure). Shape: the geometry group (circle race-like, square all-round-like, triangle adventure-like). Dark outline: the two disagree. The axes are the first two principal components, which compress the six measures into two directions.]{.data-note}
 
 ```{ojs}
 {

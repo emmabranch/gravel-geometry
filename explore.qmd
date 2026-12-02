@@ -39,7 +39,7 @@ bikes = raw.map(d => ({
 
 categories = ["race", "all-round", "adventure"]
 categoryNames = ({"race": "Race", "all-round": "All-round", "adventure": "Adventure"})
-categoryColours = ["#2340FF", "#E0431B", "#00664B"]
+categoryColours = ["#526340", "#5F6BD6", "#111111"]   // project olive, periwinkle, and ink
 categoryShapes = ["circle", "square", "triangle"]
 
 brandList = Array.from(new Set(bikes.map(d => d.brand))).sort((a, b) => a.localeCompare(b))
