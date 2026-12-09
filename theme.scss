@@ -426,3 +426,22 @@ body:has(.hero-full) #title-block-header { display: none; }
 @media (max-width: 800px) { .mvt-panels, .mvt-panels.mvt-three { grid-template-columns: minmax(0, 1fr); } }
 .mvt-search-box { background: #ffffff; border: 2px solid #111111; border-left: 6px solid #526340; box-shadow: 4px 4px 0 #111111; padding: 0.9rem 1.1rem; margin: 1rem 0 1.25rem; }
 .mvt-search-box ul { margin-bottom: 0; }
+
+/* ---------- Navbar dropdown menus (Tools, Explainers): flash sheet style ---------- */
+.navbar .dropdown-menu {
+  background: #F3EEE3;
+  border: 2px solid #111111;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #111111;
+  padding: 0.3rem 0;
+}
+.navbar .dropdown-item {
+  color: #111111;
+  font-weight: 700;
+}
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus,
+.navbar .dropdown-item.active {
+  background: var(--eb-accent-light);
+  color: #111111;
+}

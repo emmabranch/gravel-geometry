@@ -53,22 +53,26 @@ website:
     left:
       - href: index.qmd
         text: Overview
-      - href: explore.qmd
-        text: Explore
-      - href: compare.qmd
-        text: Compare
-      - href: rider.qmd
-        text: Rider
-      - href: fit.qmd
-        text: Fit matcher
-      - href: design.qmd
-        text: Design
-      - href: handling.qmd
-        text: Handling
-      - href: modern.qmd
-        text: Modern vs traditional
-      - href: epi.qmd
-        text: Epi studies
+      - text: Tools
+        menu:
+          - href: explore.qmd
+            text: Explore
+          - href: compare.qmd
+            text: Compare
+          - href: rider.qmd
+            text: Rider
+          - href: fit.qmd
+            text: Fit matcher
+      - text: Explainers
+        menu:
+          - href: design.qmd
+            text: Design
+          - href: handling.qmd
+            text: Handling
+          - href: modern.qmd
+            text: Modern vs traditional
+          - href: epi.qmd
+            text: Epi studies
       - href: methods.qmd
         text: Data and methods
     right:
