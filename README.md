@@ -26,7 +26,7 @@ Brand and model names are used as factual labels only. The site does not rank bi
 
 ## Data and licences
 
-- **Geometry:** each manufacturer's public geometry chart, read on 21 November 2026. Source pages are listed for every bike on the site's [Data and methods](https://emmabranch.github.io/gravel-geometry/methods.html) page and in `data/gravel_geometry.csv`. Figures are factual measurements reproduced for comparison. Manufacturers may change them without notice.
+- **Geometry:** each manufacturer's public geometry chart, read on 21 November 2026. Source pages are listed for every bike on the site's [Methods](https://emmabranch.github.io/gravel-geometry/methods.html) page and in `data/gravel_geometry.csv`. Figures are factual measurements reproduced for comparison. Manufacturers may change them without notice.
 - **Code:** MIT licence (see [`LICENSE`](LICENSE)).
 
 This is an independent project. It is not affiliated with or endorsed by any company named here.

@@ -473,8 +473,8 @@ Unlike mountain bikes, there's no single "longer" trend. The consistent change i
 }
 ```
 
-[Sources: archived copies of each manufacturer's product page, listed with capture dates in `data/gravel_geometry_history.csv` and on the [Data and methods](methods.qmd#older-geometry) page. Limits: these are 7 bikes that still exist today, not a sample of the market. The first Canyon Grail used a two-tier handlebar on most builds, so its frame stack understates where the hands sat and its "same rider" size reads long. The 2021 Specialized Crux isn't included because its archived page didn't save the geometry.]{.data-note}
+[Sources: archived copies of each manufacturer's product page, listed with capture dates in `data/gravel_geometry_history.csv` and on the [Methods](methods.qmd#older-geometry) page. Limits: these are 7 bikes that still exist today, not a sample of the market. The first Canyon Grail used a two-tier handlebar on most builds, so its frame stack understates where the hands sat and its "same rider" size reads long. The 2021 Specialized Crux isn't included because its archived page didn't save the geometry.]{.data-note}
 
 ## How these were done
 
-The analyses for studies 1, 2, 4, and 5 are in [`R/epi_studies.R`](https://github.com/emmabranch/gravel-geometry/blob/main/R/epi_studies.R), which reads the derived geometry and writes the small result files these charts read. Study 3 runs in your browser on the same rider model as the [Rider page](rider.qmd). The data and every assumption are described on the [Data and methods](methods.qmd) page.
+The analyses for studies 1, 2, 4, and 5 are in [`R/epi_studies.R`](https://github.com/emmabranch/gravel-geometry/blob/main/R/epi_studies.R), which reads the derived geometry and writes the small result files these charts read. Study 3 runs in your browser on the same rider model as the [Rider page](rider.qmd). The data and every assumption are described on the [Methods](methods.qmd) page.

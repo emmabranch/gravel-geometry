@@ -74,7 +74,7 @@ website:
           - href: epi.qmd
             text: Epi studies
       - href: methods.qmd
-        text: Data and methods
+        text: Methods
     right:
       - icon: github
         href: https://github.com/emmabranch/gravel-geometry
