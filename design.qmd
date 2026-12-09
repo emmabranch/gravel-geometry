@@ -110,7 +110,7 @@ viewof wheelSize = Inputs.radio(["700c", "650b", "29er"], {label: "Wheel size", 
 ```
 
 ```{ojs}
-viewof tyre = Inputs.range([30, 70], {label: "Tyre width (mm)", step: 1, value: fromUrl("tyre", base.wheel_size === "29er" ? 57 : 45, {min: 30, max: 70})})
+viewof tyre = Inputs.range([30, 70], {label: "Tire width (mm)", step: 1, value: fromUrl("tyre", base.wheel_size === "29er" ? 57 : 45, {min: 30, max: 70})})
 ```
 :::
 
@@ -165,7 +165,7 @@ customRider = riderOnBike(custom, riderIn, setup)
 customFit = fitFlags(customRider)
 checks = designChecks(custom, {crank: crankMm})
 
-// Closest production bikes: distance on standardised key measures
+// Closest production bikes: distance on standardized key measures
 keyMeasures = [
   {key: "stack", label: "stack", unit: "mm"},
   {key: "reach", label: "reach", unit: "mm"},
@@ -277,7 +277,7 @@ numbersTable = {
     ["Stack", r => r.stack, 0, "mm"], ["Reach", r => r.reach, 0, "mm"], ["Stack/reach", r => r.stack / r.reach, 2, ""],
     ["Head angle", r => r.head_tube_angle, 1, "°"], ["Seat angle", r => r.seat_tube_angle, 1, "°"],
     ["Fork offset", r => r.fork_offset_used ?? r.fork_offset, 0, "mm"],
-    ["Trail (with these tyres)", r => r === custom ? r.trail_calc : r.trail_calc, 0, "mm"],
+    ["Trail (with these tires)", r => r === custom ? r.trail_calc : r.trail_calc, 0, "mm"],
     ["Mechanical trail", r => r.mechanical_trail, 0, "mm"], ["Wheel flop", r => r.wheel_flop, 1, "mm"],
     ["Wheelbase", r => r.wheelbase, 0, "mm"], ["Front centre", r => r.front_centre_calc, 0, "mm"],
     ["Chainstay", r => r.chainstay, 0, "mm"], ["BB drop", r => r.bb_drop, 0, "mm"],
@@ -311,7 +311,7 @@ numbersTable = {
 }
 ```
 
-[Fit numbers for the production bike use the same stem, spacers, cranks, seatpost, and saddle height as your design, so the difference is down to the frames. The production bike's trail uses a 700 × 45 mm tyre (as on the rest of the site), while your design's uses the tyre you chose. Head tube length is worked out from stack, fork length, and head angle, assuming the head tube wraps 14 mm below the fork crown, the median across bikes that publish both.]{.data-note}
+[Fit numbers for the production bike use the same stem, spacers, cranks, seatpost, and saddle height as your design, so the difference is down to the frames. The production bike's trail uses a 700 × 45 mm tire (as on the rest of the site), while your design's uses the tire you chose. Head tube length is worked out from stack, fork length, and head angle, assuming the head tube wraps 14 mm below the fork crown, the median across bikes that publish both.]{.data-note}
 
 ## Closest production bikes
 

@@ -287,7 +287,7 @@ html`<div class="mvt-panels mvt-three">
 
 Mountain bikes moved towards the same head angle, the same short stem, and the same BB drop on every size, so steering and balance feel alike whether the rider is 160 or 190 cm tall. Norco also changes the rear-centre (how far the rear axle sits behind the BB) with frame size.
 
-The aim isn't to keep the front-centre to rear-centre ratio the same; that ratio changes a lot from size to size. It's to keep the rider's centre of gravity (COG) the same distance ahead of the rear tyre's contact patch, so their weight sits in the same place over the rear wheel on every size. The table and charts check both ideas.
+The aim isn't to keep the front-centre to rear-centre ratio the same; that ratio changes a lot from size to size. It's to keep the rider's centre of gravity (COG) the same distance ahead of the rear tire's contact patch, so their weight sits in the same place over the rear wheel on every size. The table and charts check both ideas.
 
 ::: {.column-page}
 ```{ojs}
@@ -324,7 +324,7 @@ panelPair(
 :::
 
 ::: {.data-note}
-From the smallest to the largest size; mm and degrees. **Bold** means the same on every size (within 1 mm, 0.05°, 2 mm of trail, 0.02 of the ratio, 3 mm of COG position, or 1 point of weight share). Trail is for a 700 × 45 mm tyre. The COG and weight columns use the rider at the middle of each size's height range.
+From the smallest to the largest size; mm and degrees. **Bold** means the same on every size (within 1 mm, 0.05°, 2 mm of trail, 0.02 of the ratio, 3 mm of COG position, or 1 point of weight share). Trail is for a 700 × 45 mm tire. The COG and weight columns use the rider at the middle of each size's height range.
 :::
 
 ```{ojs}
@@ -444,14 +444,14 @@ viewof slope = Inputs.radio(new Map(TERRAIN.map(t => [t.label, t.key])), {value:
   const trailSpread = name => studyIds.filter(id => groupOf[id] === name).map(id => { const [a, b] = range(frames.filter(f => f.bike_id === id).map(f => f.trail_calc)); return b - a; });
   return md`Three things in the numbers line up with how riders describe the modern bikes, and one doesn't. These are this site's estimates from average body proportions, so treat them as a reason to test-ride, not a verdict.
 
-- **Steadier, more consistent steering.** The modern bikes have a median of ${med(trailBy("modern")).toFixed(0)} mm of trail across all sizes, against ${med(trailBy("traditional")).toFixed(0)} mm on the traditional ones (700 × 45 mm tyre), and keep it within ${Math.max(...trailSpread("modern")).toFixed(0)} mm from smallest to largest size. The traditional bikes' trail changes by up to ${Math.max(...trailSpread("traditional")).toFixed(0)} mm between sizes. More trail makes the front wheel straighten itself more, which feels stable at speed and on loose ground. See the [Handling page](handling.qmd) for what trail does.
+- **Steadier, more consistent steering.** The modern bikes have a median of ${med(trailBy("modern")).toFixed(0)} mm of trail across all sizes, against ${med(trailBy("traditional")).toFixed(0)} mm on the traditional ones (700 × 45 mm tire), and keep it within ${Math.max(...trailSpread("modern")).toFixed(0)} mm from smallest to largest size. The traditional bikes' trail changes by up to ${Math.max(...trailSpread("traditional")).toFixed(0)} mm between sizes. More trail makes the front wheel straighten itself more, which feels stable at speed and on loose ground. See the [Handling page](handling.qmd) for what trail does.
 - **More bike in front of the rider.** On average, the rider's COG sits ${mm(mean(toFrontM))} behind the front contact patch on the modern bikes and ${mm(mean(toFrontT))} on the traditional ones. The longer front end does that, while the short stem keeps the hands where they'd be anyway.
-- **A little more margin before going over the bars.** Dividing that distance by the COG's height gives the hardest a rider could brake on flat ground before the rear wheel lifts (in g, ignoring tyre grip). It's ${mean(brakeM).toFixed(2)} g for the modern bikes and ${mean(brakeT).toFixed(2)} g for the traditional ones, highest on the ${brakeBike[0].name} (${brakeBike[0].v.toFixed(2)}) and lowest on the ${brakeBike.at(-1).name} (${brakeBike.at(-1).v.toFixed(2)}). A small difference, but it counts on steep, loose descents, where the slope has already used up part of it.
+- **A little more margin before going over the bars.** Dividing that distance by the COG's height gives the hardest a rider could brake on flat ground before the rear wheel lifts (in g, ignoring tire grip). It's ${mean(brakeM).toFixed(2)} g for the modern bikes and ${mean(brakeT).toFixed(2)} g for the traditional ones, highest on the ${brakeBike[0].name} (${brakeBike[0].v.toFixed(2)}) and lowest on the ${brakeBike.at(-1).name} (${brakeBike.at(-1).v.toFixed(2)}). A small difference, but it counts on steep, loose descents, where the slope has already used up part of it.
 - **Not a different weight split.** On the flat, the modern bikes put about the same share of weight on the front wheel as the traditional ones. Keeping the rider's COG in the same place over the rear wheel on every size isn't unique to them either; most of the traditional bikes do it too, and the Cervélo Áspero and Trek Checkpoint are the exceptions.`;
 }
 ```
 
-**What this doesn't show.** Tyre grip, suspension, frame stiffness, and how the rider moves on the bike all matter as much as geometry, and none of them are in these numbers. The rider stays seated in every case, and the bike's own weight is left out.
+**What this doesn't show.** Tire grip, suspension, frame stiffness, and how the rider moves on the bike all matter as much as geometry, and none of them are in these numbers. The rider stays seated in every case, and the bike's own weight is left out.
 
 ## How it was worked out {#how}
 
@@ -463,5 +463,5 @@ viewof slope = Inputs.radio(new Map(TERRAIN.map(t => [t.label, t.key])), {value:
 
   front share = (COG ahead of the rear patch + COG height × slope) ÷ wheelbase
 
-  The slope is positive going downhill. The contact patches are taken directly below the axles, and the wheel radius assumes a 700 × 45 mm tyre (29 × 2.25 inch for 29er bikes).
+  The slope is positive going downhill. The contact patches are taken directly below the axles, and the wheel radius assumes a 700 × 45 mm tire (29 × 2.25 inch for 29er bikes).
 - **What's left out:** the bike's own weight, braking and pedalling forces, and the rider moving around. Bike fit varies a lot between people, so these are averages, not anyone's actual position.

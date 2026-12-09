@@ -23,7 +23,7 @@ sources = Array.from(
     Bike: `${d.brand} ${d.model}`,
     Category: d.category,
     Sizes: raw.filter(r => r.bike_id === d.bike_id && (r.is_default_config === true || r.is_default_config === "TRUE")).length,
-    "Tyre clearance": d.tyre_clearance_mm,
+    "Tire clearance": d.tyre_clearance_mm,
     Accessed: d.accessed,
     url: d.source_url,
     Notes: d.notes ?? ""
@@ -37,7 +37,7 @@ Inputs.table(sources, {
   rows: 30,
   maxHeight: 4000,
   layout: "auto",
-  columns: ["Bike", "Category", "Sizes", "Tyre clearance", "Accessed", "url", "Notes"],
+  columns: ["Bike", "Category", "Sizes", "Tire clearance", "Accessed", "url", "Notes"],
   header: {url: "Source"},
   format: {
     url: u => htl.html`<a href="${u}" target="_blank" rel="noopener">chart</a>`,
@@ -77,14 +77,14 @@ Geometry charts contain redundant numbers: several measurements can be recalcula
 | Top tube | effective top tube = reach + stack ÷ tan(seat angle) | Within 12 mm for every size except three OPEN WI.DE. sizes, whose "horizontal" top tube is measured differently from its own reach and stack |
 | Wheelbase | rebuilt from stack, reach, head angle, fork offset, BB drop, and chainstay | Within 10 mm for every size with a published offset |
 | Front centre | published front centre plus chainstay against wheelbase | Within 6 mm except the Santa Cruz Stigmata (about 7 mm short), which probably measures front centre differently |
-| Trail | recalculated against published trail, 72 sizes from 11 bikes | Mean difference −0.9 mm (SD 2.5). Orbea runs about 5 mm higher because its chart assumes a smaller tyre |
+| Trail | recalculated against published trail, 72 sizes from 11 bikes | Mean difference −0.9 mm (SD 2.5). Orbea runs about 5 mm higher because its chart assumes a smaller tire |
 | Size order | stack and reach should not shrink as sizes grow | True for every bike |
 
 ## What this site calculates
 
 All lengths are in millimetres, angles in degrees. The bottom bracket (BB) is the origin.
 
-**Wheel radius.** A 700c rim has a 622 mm bead seat diameter. The tyre's height is taken as equal to its width, so with the reference 45 mm tyre, *R* = 311 + 45 = 356 mm. The Salsa Cutthroat uses its stock 29 × 2.25" tyre (about 57 mm).
+**Wheel radius.** A 700c rim has a 622 mm bead seat diameter. The tire's height is taken as equal to its width, so with the reference 45 mm tire, *R* = 311 + 45 = 356 mm. The Salsa Cutthroat uses its stock 29 × 2.25" tire (about 57 mm).
 
 **Trail.** With head angle *θ* and fork offset *f*:
 
@@ -98,7 +98,7 @@ $$\text{front centre} = \text{reach} + \frac{\text{stack} - \text{BB drop}}{\tan
 
 **Fork offset, where it isn't published** (Canyon, Devinci, and 3T). Rearranging the wheelbase equation gives the offset from the published wheelbase, chainstay, BB drop, stack, reach, and head angle. For the 118 sizes where offset *is* published, this lands within 2 mm for 115 of them (mean difference 0.0 mm, SD 0.6). These estimates are marked "est." on the site. The Santa Cruz Stigmata's offset comes from an FAQ answer (45 mm) that does not fit its chart, so the chart-based estimate (51 to 52 mm) is used instead.
 
-**Toe clearance** is the straight-line distance from the BB to the front axle, minus the tyre radius, minus a 172.5 mm crank. A typical shoe reaches about 90 to 110 mm ahead of the pedal axle, so smaller figures suggest toe overlap in tight, slow turns.
+**Toe clearance** is the straight-line distance from the BB to the front axle, minus the tire radius, minus a 172.5 mm crank. A typical shoe reaches about 90 to 110 mm ahead of the pedal axle, so smaller figures suggest toe overlap in tight, slow turns.
 
 **Stack-to-reach ratio** is stack divided by reach.
 
@@ -155,8 +155,8 @@ The calibration used the standard stem and cranks for each height and an inline 
 Used on the [Modern vs traditional](modern.qmd) page.
 
 - **Centre of gravity.** Each body segment's share of body weight, and where its centre of mass sits along the segment, come from Dempster's measurements as tabulated in Winter (2009, Table 4.1): head and neck 8.1%, trunk 49.7%, and for each arm and leg, upper arm 2.8%, forearm 1.6%, hand 0.6%, thigh 10.0%, shank 4.65%, and foot 1.45%. These are placed on the rider model's joints with both hands on the hoods. The legs are averaged over 12 crank positions, with the two legs half a turn apart. The head and neck mass sits at the head point, the hand mass at the hoods, and each foot's mass halfway from ankle to pedal.
-- **Weight on each wheel.** Taking moments about the rear tyre's contact patch, at steady speed and with the rider not moving on the bike, the front wheel's share is (COG distance ahead of the rear patch + COG height above the ground × slope) ÷ wheelbase. The slope is a fraction (0.1 for 10%), positive going downhill. The contact patches are taken directly below the axles. The bike's own weight is left out.
-- **Braking margin.** The COG's distance behind the front contact patch divided by its height is the deceleration (in g) at which the rear wheel would lift on flat ground, ignoring tyre grip.
+- **Weight on each wheel.** Taking moments about the rear tire's contact patch, at steady speed and with the rider not moving on the bike, the front wheel's share is (COG distance ahead of the rear patch + COG height above the ground × slope) ÷ wheelbase. The slope is a fraction (0.1 for 10%), positive going downhill. The contact patches are taken directly below the axles. The bike's own weight is left out.
+- **Braking margin.** The COG's distance behind the front contact patch divided by its height is the deceleration (in g) at which the rear wheel would lift on flat ground, ignoring tire grip.
 - **Riders.** One per size, at the middle of the maker's recommended height range (`data/study_riders.csv`). Merida publishes no height chart for the Silex, so its ranges are where this site's size check rates each size as a fit, with stock parts. Canyon's smallest and largest sizes are open-ended on its chart, so they're given a 6 cm range like the sizes next to them. Norco's ranges were read from the bar chart on its product page, which is labelled "2025 Search".
 
 ## The Design page
@@ -166,7 +166,7 @@ The Design page turns any set of numbers into a full geometry using the same for
 - **Head tube length** isn't an input: it follows from stack, BB drop, head angle, fork length, and fork offset. On modern frames the head tube wraps down past the top of the fork crown. Across the 11 bikes that publish both fork length and head tube length (excluding the Diverge, whose suspension sits in the head tube), it does so by a median of 14 mm (range 11 to 19). With that value, the formula reproduces published head tube lengths to within a few millimetres; for the Norco Search size 3 it gives exactly the published 135 mm.
 - **Fork length**, where a chart doesn't publish it, is worked back from stack and head tube length the same way, or set to 395 mm.
 - **Closest production bikes** are found on eight measures (stack, reach, head angle, seat angle, chainstay, BB drop, trail, and wheelbase). Each difference is divided by that measure's standard deviation across the 141 production sizes, and the distance is the root mean square of those scaled differences.
-- **Checks** flag combinations that can't be built (negative trail, a head tube shorter than zero, a front tyre that overlaps the pedal circle) and ones that are unusual or risky compared with the production bikes here (trail under 45 or over 100 mm, chainstays under 405 mm, a bottom bracket under 260 mm off the ground, toe clearance under 70 mm, and angles well outside the production range).
+- **Checks** flag combinations that can't be built (negative trail, a head tube shorter than zero, a front tire that overlaps the pedal circle) and ones that are unusual or risky compared with the production bikes here (trail under 45 or over 100 mm, chainstays under 405 mm, a bottom bracket under 260 mm off the ground, toe clearance under 70 mm, and angles well outside the production range).
 
 ## References
 
@@ -181,7 +181,7 @@ The Design page turns any set of numbers into a full geometry using the same for
 ## Limitations
 
 - **Manufacturers measure some things differently.** Seat tube length and standover in particular have no single definition, so compare them across brands with care.
-- **Reference tyres differ.** Published trail and BB height depend on the tyre each manufacturer assumed, and few say which.
+- **Reference tires differ.** Published trail and BB height depend on the tire each manufacturer assumed, and few say which.
 - **Charts change.** Values were read on one date and may since have been updated.
 - **The rider is an estimate.** Real bodies vary widely around average proportions, and flexibility matters as much as length.
 - **No fit advice.** Geometry is one part of fit. A bike's stem, spacers, bars, and saddle setup change the rider's position as much as the frame does.

@@ -67,14 +67,14 @@ A bike's geometry is the set of lengths and angles that decide how it fits and h
 
 ## Try it: how trail changes
 
-Trail is the distance on the ground between where the steering axis points and where the front tyre actually touches down. More trail feels steadier. Less trail feels quicker. Move the sliders and watch it change.
+Trail is the distance on the ground between where the steering axis points and where the front tire actually touches down. More trail feels steadier. Less trail feels quicker. Move the sliders and watch it change.
 
 ::: {.calc-card}
 
 ```{ojs}
 viewof hta = Inputs.range([66, 74], {value: 71, step: 0.5, label: "Head tube angle (°)"})
 viewof offset = Inputs.range([40, 60], {value: 50, step: 1, label: "Fork offset (mm)"})
-viewof tyre = Inputs.range([35, 55], {value: 45, step: 1, label: "Tyre width (mm)"})
+viewof tyre = Inputs.range([35, 55], {value: 45, step: 1, label: "Tire width (mm)"})
 ```
 
 ```{ojs}

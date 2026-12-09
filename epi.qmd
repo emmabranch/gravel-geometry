@@ -82,8 +82,8 @@ measureOrder = ["Wheelbase", "Fork offset", "Trail", "Top tube"]
 **What it shows.** The charts mostly agree with themselves, which suggests few transcription errors in the typed-in numbers. The exceptions fit brands measuring things slightly differently rather than typing mistakes.
 
 - **Wheelbase and fork offset agree almost perfectly**, within about ±1.3 mm. The charts are internally consistent, and the method this site uses to estimate missing fork offsets is reliable.
-- **Trail agrees within about ±4 mm.** Most of the spread is the reference tyre: each brand assumes a different tyre when it calculates trail, and few say which.
-- **Orbea is the outlier.** Its published trail sits about 5 mm below the recalculated value at every size, which fits its chart assuming a smaller tyre than the 700 × 45 mm used here.
+- **Trail agrees within about ±4 mm.** Most of the spread is the reference tire: each brand assumes a different tire when it calculates trail, and few say which.
+- **Orbea is the outlier.** Its published trail sits about 5 mm below the recalculated value at every size, which fits its chart assuming a smaller tire than the 700 × 45 mm used here.
 - **Top tube has the widest limits** (about ±7 mm). A few brands measure top tube to a different point. The OPEN WI.DE. even publishes two top tube figures.
 
 ## 2. Growth charts for bikes {#study-2}
@@ -239,7 +239,7 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
 ```
 :::
 
-[Filled dot: smallest size. Open dot: largest size. Bikes are sorted by the gap between them. On toe clearance, the dashed line marks 90 mm, roughly how far a shoe sticks out ahead of the pedal axle. A dot left of it means the toe can touch the front tyre when turning at low speed.]{.data-note}
+[Filled dot: smallest size. Open dot: largest size. Bikes are sorted by the gap between them. On toe clearance, the dashed line marks 90 mm, roughly how far a shoe sticks out ahead of the pedal axle. A dot left of it means the toe can touch the front tire when turning at low speed.]{.data-note}
 
 ```{ojs}
 {
@@ -250,7 +250,7 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
   const staSteep = ends.filter(d => d.staS > d.staL + 0.25).length;
   return md`**What it shows.** The differences between a model's smallest and largest sizes mostly land on the smallest riders.
 
-- **Toe overlap is a small-size problem.** ${toeSmall} of ${ends.length} smallest sizes leave less than 90 mm between pedal and tyre, the rough length of a shoe ahead of the pedal axle. ${toeLarge === 0 ? "None of the largest sizes do." : `Only ${toeLarge} of the largest sizes do.`} Median toe clearance is ${median(ends.map(d => d.toeS)).toFixed(0)} mm in the smallest sizes and ${median(ends.map(d => d.toeL)).toFixed(0)} mm in the largest.
+- **Toe overlap is a small-size problem.** ${toeSmall} of ${ends.length} smallest sizes leave less than 90 mm between pedal and tire, the rough length of a shoe ahead of the pedal axle. ${toeLarge === 0 ? "None of the largest sizes do." : `Only ${toeLarge} of the largest sizes do.`} Median toe clearance is ${median(ends.map(d => d.toeS)).toFixed(0)} mm in the smallest sizes and ${median(ends.map(d => d.toeL)).toFixed(0)} mm in the largest.
 - **Small sizes often steer differently.** ${htaSlack} of ${ends.length} bikes give their smallest size a slacker head angle than their largest, usually to make room for the front wheel, and ${trailUp} give it noticeably more trail (over 3 mm). So the smallest rider on a given model may get steadier, slower steering than the brand's marketing describes.
 - **Seat angles go the other way.** ${staSteep} of ${ends.length} bikes give their smallest size a steeper seat angle, which moves a shorter rider forward over the pedals.`;
 }
@@ -260,7 +260,7 @@ viewof endMeasure = Inputs.radio(new Map([["Toe clearance", "toe"], ["Trail", "t
 
 *Method: unsupervised clustering against an assigned label, with agreement measured by Cohen's kappa, much as a diagnostic label is checked against an independent classification.*
 
-This site sorts bikes into race, all-round, and adventure, based on how each manufacturer describes them. Here, the 25 bikes are grouped again using geometry alone, then the two groupings are compared. Each bike is described by its middle size on six measures that don't depend on size: stack-to-reach ratio, head angle, trail, chainstay length, BB drop, and tyre clearance. They are clustered into three groups (Ward's method on standardised values).
+This site sorts bikes into race, all-round, and adventure, based on how each manufacturer describes them. Here, the 25 bikes are grouped again using geometry alone, then the two groupings are compared. Each bike is described by its middle size on six measures that don't depend on size: stack-to-reach ratio, head angle, trail, chainstay length, BB drop, and tire clearance. They are clustered into three groups (Ward's method on standardized values).
 
 ```{ojs}
 //| output: false
@@ -300,7 +300,7 @@ cs = Object.fromEntries(clusterSummary.map(d => [d.item, d.value]))
 ```{ojs}
 {
   // [wording when the measure goes up, wording when it goes down]
-  const words = {stack_reach_ratio: ["a taller, shorter front end", "a lower, longer front end"], head_tube_angle: ["a steeper head angle", "a slacker head angle"], trail_calc: ["more trail", "less trail"], chainstay: ["longer chainstays", "shorter chainstays"], bb_drop: ["a lower bottom bracket", "a higher bottom bracket"], tyre_clearance_mm: ["more tyre clearance", "less tyre clearance"]};
+  const words = {stack_reach_ratio: ["a taller, shorter front end", "a lower, longer front end"], head_tube_angle: ["a steeper head angle", "a slacker head angle"], trail_calc: ["more trail", "less trail"], chainstay: ["longer chainstays", "shorter chainstays"], bb_drop: ["a lower bottom bracket", "a higher bottom bracket"], tyre_clearance_mm: ["more tire clearance", "less tire clearance"]};
   const top = pc => [...loadings].sort((a, b) => Math.abs(b[pc]) - Math.abs(a[pc])).slice(0, 2).map(d => words[d.feature][d[pc] > 0 ? 0 : 1]).join(" and ");
   return md`**Reading the axes.** Moving right along the first component means ${top("PC1")}. Moving up the second means ${top("PC2")}.`;
 }
@@ -325,7 +325,7 @@ cs = Object.fromEntries(clusterSummary.map(d => [d.item, d.value]))
   return md`**What it shows.** The labels and the geometry agree for **${cs.percent_agree}%** of bikes (${clusters.filter(d => d.agrees).length} of ${cs.n_bikes}), a Cohen's kappa of **${cs.kappa.toFixed(2)}**. That counts as "fair" agreement on the usual scale (0.21 to 0.40): better than chance, but far from a reliable label.
 
 - **Race bikes are the most distinct.** ${clusters.filter(d => d.category === "race" && d.agrees).length} of ${clusters.filter(d => d.category === "race").length} race bikes land in the race-like group.
-- **"Adventure" barely exists as a geometry.** The adventure-like group holds only ${advAlone.map(d => `the ${d.brand} ${d.model}`).join(" and ")}, a drop-bar mountain bike. The other adventure bikes look like all-round bikes on these six measures. What makes them "adventure" is mostly mounts, tyre size, and intent, not frame geometry.
+- **"Adventure" barely exists as a geometry.** The adventure-like group holds only ${advAlone.map(d => `the ${d.brand} ${d.model}`).join(" and ")}, a drop-bar mountain bike. The other adventure bikes look like all-round bikes on these six measures. What makes them "adventure" is mostly mounts, tire size, and intent, not frame geometry.
 - **Several all-round bikes are race-shaped**: ${disagree.filter(d => d.category === "all-round" && d.data_label === "race").map(d => `${d.brand} ${d.model}`).join(", ")}.
 
 With only ${cs.n_bikes} bikes and three groups chosen in advance, this is a description, not a test. A different set of bikes, or different measures, would move some of them.`;
@@ -334,11 +334,11 @@ With only ${cs.n_bikes} bikes and three groups chosen in advance, this is a desc
 
 ## 5. Are gravel bikes getting longer and slacker? {#study-5}
 
-*Method: a secular trend comparison, like tracking average height across birth cohorts, with every generation standardised to the same rider.*
+*Method: a secular trend comparison, like tracking average height across birth cohorts, with every generation standardized to the same rider.*
 
 Mountain bikes spent the 2010s getting longer, lower, and slacker. Has the same thing happened to gravel bikes? Seven of the bikes on this site have older generations whose geometry charts survive in the [Internet Archive](https://web.archive.org/)'s copies of the manufacturers' own pages. That gives 9 older charts to set against today's.
 
-Comparing size "M" with size "M" doesn't work, because brands move their sizes around between generations. So each generation is standardised to the same rider: every measure is read off at the size whose stack (the height of the front end) is 580 mm, which is about a medium. Wheelbase and trail are recalculated from the frame numbers the same way for every chart, so a brand's rounding or tyre assumption doesn't count as a change.
+Comparing size "M" with size "M" doesn't work, because brands move their sizes around between generations. So each generation is standardized to the same rider: every measure is read off at the size whose stack (the height of the front end) is 580 mm, which is about a medium. Wheelbase and trail are recalculated from the frame numbers the same way for every chart, so a brand's rounding or tire assumption doesn't count as a change.
 
 ```{ojs}
 //| output: false
@@ -465,11 +465,11 @@ viewof trendMeasure = Inputs.radio(new Map([["Head angle", "head_tube_angle"], [
 
 - **Slacker steering.** ${count("hta", v => v < -0.25)} of ${n} bikes now have a slacker head angle than their oldest chart (median change ${med("hta") < 0 ? "−" : "+"}${Math.abs(med("hta")).toFixed(1)}°). The Norco changed most, by ${Math.abs(norco.hta).toFixed(2)}°.
 - **Lower bottom brackets.** ${count("drop", v => v > 2)} of ${n} have more BB drop, which sits the rider lower between the wheels, and ${count("drop", v => v < -2) === 0 ? "none has less" : `${count("drop", v => v < -2)} have less`}.
-- **Longer at the back.** ${count("cs", v => v > 2)} of ${n} have longer chainstays (more tyre room), and ${count("cs", v => v < -2) === 0 ? "none is shorter" : `${count("cs", v => v < -2)} are shorter`}.
+- **Longer at the back.** ${count("cs", v => v > 2)} of ${n} have longer chainstays (more tire room), and ${count("cs", v => v < -2) === 0 ? "none is shorter" : `${count("cs", v => v < -2)} are shorter`}.
 - **Wheelbase mostly grew.** ${count("wb", v => v > 5)} of ${n} are more than 5 mm longer between the axles (median ${med("wb") > 0 ? "+" : ""}${med("wb").toFixed(0)} mm). The Norco grew most, by ${norco.wb.toFixed(0)} mm.
 - **Reach went both ways.** ${count("reach", v => v > 5)} bikes got more than 5 mm longer and ${count("reach", v => v < -5)} got more than 5 mm shorter, for the same handlebar height. Where reach shrank, the newer bike puts the rider more upright rather than more stretched out.
 
-Unlike mountain bikes, there's no single "longer" trend. The consistent change is lower and slacker, with longer chainstays for wider tyres.`;
+Unlike mountain bikes, there's no single "longer" trend. The consistent change is lower and slacker, with longer chainstays for wider tires.`;
 }
 ```
 

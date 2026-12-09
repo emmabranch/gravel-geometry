@@ -11,7 +11,7 @@ An interactive site for comparing gravel bike geometry. Every size of 25 current
 - Collects published geometry for **25 bikes from 20 brands**, every size, typed in by hand from each manufacturer's chart, with the source page and access date for every bike and the chart text kept in `data/chart-captures/`, plus each build's stock stem, cranks, and seatpost from its spec page.
 - **Checks the typing** by recalculating top tube, wheelbase, front centre, and trail from the other numbers on each chart, and flags anything that does not add up.
 - **Calculates** trail, mechanical trail, wheel flop, stack-to-reach ratio, front centre, and toe clearance, and **estimates fork offset** where a brand does not publish it (within 2 mm of the published value for 115 of 118 sizes where it is published).
-- **Explore:** a stack and reach scatter plot of every size, with filters for category, brand, tyre clearance, and size, and a downloadable table.
+- **Explore:** a stack and reach scatter plot of every size, with filters for category, brand, tire clearance, and size, and a downloadable table.
 - **Compare:** two or three bikes side by side, with each measure placed among all 141 sizes, a plain-language summary of what differs and of each bike on its own, and the frames drawn to scale over each other.
 - **Rider:** a stick-figure rider, built from published body proportions and StatCan height data, drawn on every size of a bike with its stock stem, cranks, and seatpost (or your own), with fit numbers for every size (saddle height and setback, bar stack and reach, BB to bar, and saddle to bar) and flags for sizes that look too small or too large. The flags are calibrated against manufacturers' own size charts (86% of too-small and 82% of too-large sizes caught in a leave-one-bike-out check).
 - **Fit matcher:** type in where your saddle and handlebar sit now, and see which size of every bike puts you in the same place, with the stem, spacers, and seatpost it would take.
@@ -44,7 +44,7 @@ The browser-side code is in `js/`: `geometry.js` (frame drawing and the builder'
 
 ## Limitations
 
-- Manufacturers measure some things differently, especially seat tube length, standover, and front centre, and few say which reference tyre their trail and BB height assume.
+- Manufacturers measure some things differently, especially seat tube length, standover, and front centre, and few say which reference tire their trail and BB height assume.
 - Three brands (Canyon, Devinci, and 3T) do not publish fork offset, so their trail uses an estimated offset.
 - Race, all-round, and adventure are this project's labels, based on each manufacturer's description, not a standard.
 - Drawings join published points with straight lines, so curved tubes and bent forks are simplified.

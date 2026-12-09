@@ -16,14 +16,14 @@ seat_tube_angle,number,degrees,Angle of the seat tube (actual or effective as pu
 head_tube_length,number,mm,Length of the head tube,"The tube the fork steers through. Longer tubes raise the front end."
 seat_tube_length,number,mm,"Seat tube length, measured as each manufacturer defines it (usually BB centre to top)",Mostly matters for how low the saddle can go. Not comparable across brands.
 top_tube_effective,number,mm,Horizontal (effective) top tube length,"The level distance from the seat post to the head tube."
-chainstay,number,mm,Distance from bottom bracket centre to rear axle,"How far the back wheel is behind the pedals. Shorter is livelier, longer is steadier and fits bigger tyres."
+chainstay,number,mm,Distance from bottom bracket centre to rear axle,"How far the back wheel is behind the pedals. Shorter is livelier, longer is steadier and fits bigger tires."
 bb_drop,number,mm,Vertical distance the bottom bracket sits below the wheel axles,"How far the pedals sit below the hubs. More drop feels planted and stable."
-bb_height,number,mm,Height of the bottom bracket above the ground with the manufacturer's reference tyre,"Pedal height from the ground. Depends on the tyre fitted."
+bb_height,number,mm,Height of the bottom bracket above the ground with the manufacturer's reference tire,"Pedal height from the ground. Depends on the tire fitted."
 wheelbase,number,mm,Horizontal distance between the front and rear axles,"Overall length between the wheels. Longer feels steadier, shorter turns more easily."
 front_centre,number,mm,Distance from bottom bracket centre to front axle (as published),"How far the front wheel is ahead of the pedals. Matters for toe overlap and stability."
 fork_offset,number,mm,Perpendicular distance from the steering axis to the front axle (also called rake),"How far the fork pushes the front wheel forward. More offset means less trail."
 fork_axle_crown,number,mm,Fork length from axle to crown,"How tall the fork is."
-trail_published,number,mm,Trail as published by the manufacturer (reference tyre varies by brand),"The gap between where the steering axis meets the ground and where the tyre touches down. More trail feels steadier."
+trail_published,number,mm,Trail as published by the manufacturer (reference tire varies by brand),"The gap between where the steering axis meets the ground and where the tire touches down. More trail feels steadier."
 standover,number,mm,Height of the top tube above the ground at a manufacturer-defined point,"How much room there is over the top tube when standing. Measured differently by each brand."
 stock_stem_length,number,mm,"Stem length on the stock build, from the geometry chart or the build's spec page (see stock_parts_source)",Length of the part joining the handlebar to the steerer.
 stock_stem_angle,number,degrees,"Stem angle on the stock build, where the chart or spec page states it (negative points down)",Whether the stem points up or down.
@@ -31,7 +31,7 @@ stock_crank_length,number,mm,"Crank length on the stock build, from the geometry
 stock_seatpost_offset,number,mm,"Setback of the stock seatpost head behind the post's centreline, where stated (0 = inline; negative = forward). Blank where not stated.",How far a kinked or layback seatpost moves the saddle clamp backwards.
 stock_parts_note,text,,"Stock seatpost and stem as described on the spec page, and anything the page does not state",What the spec page says about the seatpost and stem.
 stock_parts_source,text,,"Build spec page used for stock stem, crank, and seatpost values, and the date it was read",Where the stock parts came from.
-tyre_clearance_mm,number,mm,"Maximum tyre width claimed by the manufacturer for 700c (or 29er for the Cutthroat), frame limit where frame and fork differ","The widest tyre the bike claims to fit."
+tyre_clearance_mm,number,mm,"Maximum tire width claimed by the manufacturer for 700c (or 29er for the Cutthroat), frame limit where frame and fork differ","The widest tire the bike claims to fit."
 tyre_clearance_note,text,,Short quote or summary of the manufacturer's clearance claim,"Exactly what the manufacturer says, including any conditions (1x vs 2x, measured width)."
 source_url,text,,Manufacturer page the values were typed from,Where the numbers came from.
 source_units,text,,Units on the source chart (cm values were converted to mm),Whether the chart was in mm or cm.

@@ -79,7 +79,7 @@ viewof off = Inputs.range([35, 70], {label: "Fork offset (mm)", step: 1, value: 
 ```
 
 ```{ojs}
-viewof tyreS = Inputs.range([32, 60], {label: "Tyre width (mm)", step: 1, value: 45})
+viewof tyreS = Inputs.range([32, 60], {label: "Tire width (mm)", step: 1, value: 45})
 ```
 
 ```{ojs}
@@ -135,13 +135,13 @@ steerDiagram = {
 :::
 
 ```{ojs}
-strip({key: "trail_calc", value: trail(hta, off, wheelRadius("700c", tyreS)), unit: " mm", label: "Trail on a 700 × 45 tyre", picked})
+strip({key: "trail_calc", value: trail(hta, off, wheelRadius("700c", tyreS)), unit: " mm", label: "Trail on a 700 × 45 tire", picked})
 ```
 
-- **Trail** is how far the tyre's contact patch trails behind the point where the steering axis meets the ground. Like the caster on a shopping trolley, that gap is what makes the front wheel want to straighten itself.
+- **Trail** is how far the tire's contact patch trails behind the point where the steering axis meets the ground. Like the caster on a shopping trolley, that gap is what makes the front wheel want to straighten itself.
 - **More trail** means steadier, slower steering that holds a line on loose gravel and at speed. **Less trail** means lighter, quicker steering that can feel twitchy when rough ground knocks the wheel.
 - **Head angle and fork offset pull in opposite directions.** A slacker head angle adds trail; more fork offset takes it away. That's why two bikes with the same head angle can steer quite differently.
-- **Wider tyres add trail too,** because the wheel gets taller. Going from 40 to 50 mm tyres adds about 3 mm on a typical bike.
+- **Wider tires add trail too,** because the wheel gets taller. Going from 40 to 50 mm tires adds about 3 mm on a typical bike.
 - Some bikepacking and randonneur bikes use low trail on purpose, because a heavy bag on the handlebars upsets them less.
 
 :::
@@ -215,8 +215,8 @@ strip({key: "wheelbase", value: wb, unit: " mm", label: "Wheelbase", picked})
 
 - **Wheelbase** is the distance between the axles. It's made of two parts: the chainstays behind the pedals and the front centre ahead of them.
 - **A longer wheelbase** is calmer at speed and on rough descents, and pitches less over bumps. **A shorter one** turns tighter and feels livelier, but can feel nervous when it gets fast and loose.
-- **Where the length goes matters.** Longer chainstays put more of your weight on the front wheel, which helps it grip in loose corners, and leave room for wider tyres. Shorter ones make it easier to lift the front wheel over a rut.
-- **Front centre grows with reach and a slacker head angle.** It's also what decides toe overlap: a short front centre puts the tyre closer to your foot.
+- **Where the length goes matters.** Longer chainstays put more of your weight on the front wheel, which helps it grip in loose corners, and leave room for wider tires. Shorter ones make it easier to lift the front wheel over a rut.
+- **Front centre grows with reach and a slacker head angle.** It's also what decides toe overlap: a short front centre puts the tire closer to your foot.
 
 :::
 
@@ -232,7 +232,7 @@ viewof drop = Inputs.range([50, 95], {label: "BB drop (mm)", step: 1, value: 75}
 ```
 
 ```{ojs}
-viewof tyreH = Inputs.range([32, 60], {label: "Tyre width (mm)", step: 1, value: 45})
+viewof tyreH = Inputs.range([32, 60], {label: "Tire width (mm)", step: 1, value: 45})
 ```
 
 ```{ojs}
@@ -289,11 +289,11 @@ strip({key: "bb_drop", value: drop, unit: " mm", label: "BB drop", picked})
 
 - **BB drop** is how far the bottom bracket (the crank axle) sits below a line between the wheel axles.
 - **More drop** sits you lower between the wheels, so the bike feels planted and settles into corners. **Less drop** sits you higher, on top of the bike, which feels quicker to lean but less settled.
-- **The cost of more drop is ground clearance.** Pedal strikes happen when a pedal at the bottom of its stroke catches a rut or a rock. Longer cranks and narrower tyres make that more likely.
-- **Brands quote drop, not height, because drop doesn't change with tyres.** Bottom bracket height does: every millimetre of tyre height lifts it by a millimetre.
+- **The cost of more drop is ground clearance.** Pedal strikes happen when a pedal at the bottom of its stroke catches a rut or a rock. Longer cranks and narrower tires make that more likely.
+- **Brands quote drop, not height, because drop doesn't change with tires.** Bottom bracket height does: every millimetre of tire height lifts it by a millimetre.
 
 :::
 
 ## What this leaves out
 
-These diagrams change one thing at a time, but real bikes change several at once, and handling also depends on the rider, the tyres and their pressure, the load, the speed, and the ground. Think of the numbers as tendencies, not verdicts. For the formulas behind trail, wheelbase, and front centre, see [Data and methods](methods.qmd#what-this-site-calculates).
+These diagrams change one thing at a time, but real bikes change several at once, and handling also depends on the rider, the tires and their pressure, the load, the speed, and the ground. Think of the numbers as tendencies, not verdicts. For the formulas behind trail, wheelbase, and front centre, see [Data and methods](methods.qmd#what-this-site-calculates).

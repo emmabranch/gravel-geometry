@@ -81,7 +81,7 @@ viewof brands = {
 
 ```{ojs}
 viewof minClearance = Inputs.range([45, 61], {
-  label: "Fits tyres at least this wide (mm)",
+  label: "Fits tires at least this wide (mm)",
   value: 45, step: 1
 })
 ```
@@ -222,7 +222,7 @@ ebPlot(Plot, {
       } : {
         Bike: "label", Size: "size_label", Setting: "config",
         "Stack/reach": "stack_reach_ratio", "Head angle": "head_tube_angle",
-        "Trail (mm)": "trail_calc", "Tyre clearance (mm)": "tyre_clearance_mm"
+        "Trail (mm)": "trail_calc", "Tire clearance (mm)": "tyre_clearance_mm"
       },
       tip: {lineWidth: 34, format: {x: d => d.toFixed(0), y: d => d.toFixed(0), fill: false, symbol: false}}
     }),
@@ -270,7 +270,7 @@ viewof explainSize = {
 explainCard(explainPopulation.find(d => d.label === explainBikeName && d.size_label === explainSize), explainPopulation)
 ```
 
-[A summary of the published numbers, not a review: how a bike rides also depends on tyres, pressures, the load, and the rider. See [How geometry changes handling](handling.qmd) for what each number does.]{.data-note}
+[A summary of the published numbers, not a review: how a bike rides also depends on tires, pressures, the load, and the rider. See [How geometry changes handling](handling.qmd) for what each number does.]{.data-note}
 
 ## The numbers behind the dots
 
@@ -293,7 +293,7 @@ tableRows = filtered.map(d => ({
   Chainstay: d.chainstay,
   "BB drop": d.bb_drop,
   "Toe clearance": d.toe_clearance,
-  "Tyre clearance": d.tyre_clearance_mm,
+  "Tire clearance": d.tyre_clearance_mm,
   "Stock stem": d.stock_stem_length,
   "Bar stack": d.bar_stack,
   "Bar reach": d.bar_reach
@@ -351,20 +351,20 @@ Fork offset
 : How far the fork pushes the front axle ahead of the steering axis. Three brands don't publish it, so it's worked back from the wheelbase. Checked against bikes that do publish it, that method lands within 2 mm for 115 of 118 sizes.
 
 Trail
-: The gap on the ground between where the steering axis points and where the tyre touches down, calculated for a 700 × 45 mm tyre. More trail means steadier, self-centring steering. Gravel bikes mostly sit between 60 and 80 mm.
+: The gap on the ground between where the steering axis points and where the tire touches down, calculated for a 700 × 45 mm tire. More trail means steadier, self-centring steering. Gravel bikes mostly sit between 60 and 80 mm.
 
 Wheelbase
 : The distance between the axles. Longer is steadier, shorter is nimbler.
 
 Chainstay
-: The distance from the pedals' axle to the rear axle. Shorter feels livelier. Longer is steadier and leaves more room for tyres.
+: The distance from the pedals' axle to the rear axle. Shorter feels livelier. Longer is steadier and leaves more room for tires.
 
 BB drop
 : How far the pedals' axle sits below the wheel axles. More drop puts you lower between the wheels, which feels planted.
 
 Toe clearance
-: The gap between the pedal axle (crank pointing forward, 172.5 mm cranks) and the front tyre. A shoe usually reaches 90 to 110 mm ahead of the pedal axle, so smaller figures suggest your toe could touch the tyre in tight, slow turns.
+: The gap between the pedal axle (crank pointing forward, 172.5 mm cranks) and the front tire. A shoe usually reaches 90 to 110 mm ahead of the pedal axle, so smaller figures suggest your toe could touch the tire in tight, slow turns.
 
-Tyre clearance
-: The widest tyre the manufacturer says fits, in their own words in the data file.
+Tire clearance
+: The widest tire the manufacturer says fits, in their own words in the data file.
 :::

@@ -144,10 +144,10 @@ measures = [
   {group: "Handling", key: "trail_calc", label: "Trail (700 × 45)", unit: "mm", dp: 0, higher: "steadier, more self-centring steering"},
   {group: "Handling", key: "wheelbase", label: "Wheelbase", unit: "mm", dp: 0, higher: "more stable, less nimble"},
   {group: "Handling", key: "front_centre_calc", label: "Front centre", unit: "mm", dp: 0, higher: "front wheel further ahead of the pedals"},
-  {group: "Handling", key: "chainstay", label: "Chainstay", unit: "mm", dp: 0, higher: "steadier rear end, more tyre room"},
+  {group: "Handling", key: "chainstay", label: "Chainstay", unit: "mm", dp: 0, higher: "steadier rear end, more tire room"},
   {group: "Handling", key: "bb_drop", label: "BB drop", unit: "mm", dp: 0, higher: "pedals sit lower between the wheels"},
   {group: "Handling", key: "toe_clearance", label: "Toe clearance", unit: "mm", dp: 0, higher: "less chance of toe overlap"},
-  {group: "Tyres", key: "tyre_clearance_mm", label: "Max tyre width", unit: "mm", dp: 0, higher: "room for wider tyres"}
+  {group: "Tires", key: "tyre_clearance_mm", label: "Max tire width", unit: "mm", dp: 0, higher: "room for wider tires"}
 ]
 
 // Reference population for the strips: every size, default setting only
@@ -270,7 +270,7 @@ exportButtons(() => drawing.querySelector("svg"), {
 }, fileName("compare", ...picks.map(p => `${p.row.label} ${p.row.size_label}`)))
 ```
 
-[Drawn with 700 × 45 mm tyres (29 × 2.25" on the Salsa Cutthroat). The toe overlap zone is a rough guide: a 172.5 mm crank plus about 100 mm of shoe ahead of the pedal axle. Where the shaded circle crosses a front tyre, toe overlap is possible in tight turns.]{.data-note}
+[Drawn with 700 × 45 mm tires (29 × 2.25" on the Salsa Cutthroat). The toe overlap zone is a rough guide: a 172.5 mm crank plus about 100 mm of shoe ahead of the pedal axle. Where the shaded circle crosses a front tire, toe overlap is possible in tight turns.]{.data-note}
 
 ## The numbers
 
@@ -354,14 +354,14 @@ summary = {
     say("wheelbase", 15, "longer wheelbase", "shorter wheelbase");
     say("chainstay", 8, "longer chainstays", "shorter chainstays");
     say("bb_drop", 5, "more BB drop (sits lower between the wheels)", "less BB drop (sits higher)");
-    say("tyre_clearance_mm", 3, "more tyre room", "less tyre room");
+    say("tyre_clearance_mm", 3, "more tire room", "less tire room");
     lines.push(out.length
       ? `- Compared with **A**, ${name(p)} has ${listJoin(out)}.`
       : `- ${name(p)} is within a few millimetres of **A** on every main measure.`);
   }
   for (const p of picks) {
     if (p.row.toe_clearance != null && p.row.toe_clearance < 90)
-      lines.push(`- ${name(p)} has ${p.row.toe_clearance.toFixed(0)} mm between pedal and tyre, so toe overlap is likely in tight turns.`);
+      lines.push(`- ${name(p)} has ${p.row.toe_clearance.toFixed(0)} mm between pedal and tire, so toe overlap is likely in tight turns.`);
   }
   return md`${lines.join("\n")}`;
 }
