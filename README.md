@@ -1,5 +1,7 @@
 # Gravel geometry explorer: published geometry for 25 current gravel bikes, compared and drawn to scale
 
+[![Monthly build check](https://github.com/emmabranch/gravel-geometry/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/gravel-geometry/actions/workflows/monthly-check.yml)
+
 An interactive site for comparing gravel bike geometry. Every size of 25 current gravel bikes, typed in from the manufacturers' own charts, checked against itself, and turned into a stack and reach explorer, side-by-side comparisons drawn to scale, a rider overlay, a geometry builder, a handling explainer, a modern vs traditional geometry study, and five small studies that borrow methods from epidemiology.
 
 **Live site:** [emmabranch.github.io/gravel-geometry](https://emmabranch.github.io/gravel-geometry/) | **Code:** this repository | **More projects:** [github.com/emmabranch](https://github.com/emmabranch)

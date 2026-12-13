@@ -8,3 +8,5 @@ data-raw/
 **/*.quarto_ipynb
 .DS_Store
 ~$*
+# Local copy of the monthly build check output
+_check/
